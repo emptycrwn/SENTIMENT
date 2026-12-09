@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentiment Club Blueprint</title>
+<meta name="claude:search" content="Startup blueprint for Sentiment, a Damansara car club with a 1990s Japanese drift-team and tuning-magazine look and a purpose: monthly Ingat Asal convoy runs that take food and supplies to shelters, ulu kampungs and Orang Asli villages across Malaysia. It covers the story, the giving playbook (partners, money rules, convoy and on-the-ground rules), a type-only brand with SENTIMENT set in many typefaces, twelve window slaps, a 12-page magazine with a white Honda CR-Z on the cover, merch, the open community, meet formats and costs in ringgit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;900&family=Kaushan+Script&family=Archivo+Black&family=Rubik:ital,wght@1,900&family=Permanent+Marker&family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE occasion: a club launch kit, moody and tidy, like a 90s drift team's press pack
+   IDEA the page is the club's own magazine: masthead, cover lines, spreads, a pull-out sticker sheet
+   PICTURE the Vol.01 cover with the white CR-Z, flanked by the purpose and the club story
+   COLOUR night ink ground, pearl white text, signal red accent, bronze from the wheels, magazine yellow for prices
+   TYPE Playfair Display Black caps for the wordmark and story, heavy italic for magazine-style section heads, Dela Gothic One for Japanese, IBM Plex Mono for labels, Inter body
+   LAYOUT masthead across the top, cover centred between crest and sticker sheet; phone stacks masthead, cover, nav */
+:root{color-scheme:dark;--bg:#0C0D10;--ink:#F3F1EC;--mut:#A3A7AD;--red:#D7261E;--bronze:#A9824E;--yel:#FFD200;--panel:#16181D;--line:#2A2D34;--pearl:#F3F1EC}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--yel)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:Rubik,"Archivo Black",sans-serif;font-style:italic;font-weight:900;letter-spacing:-.03em;line-height:1.02;margin:0}
+.jp{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;color:var(--red)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+h2.disp{font-size:clamp(34px,5vw,52px)}
+h3{font:italic 900 21px/1.2 Rubik,"Archivo Black",sans-serif;margin:0 0 6px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:28px}
+.head .jp{font-size:clamp(24px,3vw,34px)}
+.lede{max-width:68ch;color:#D9D6CF;margin:0 0 26px}
+/* masthead */
+.mast{background:var(--bg);padding-top:28px;padding-bottom:0}
+.mast .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.mast .top b{color:var(--yel);font-weight:700}
+.mast h1{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,12.4vw,176px);line-height:.92;letter-spacing:-.04em;transform:skewX(-12deg);margin:10px 0 0;text-shadow:clamp(3px,.5vw,7px) clamp(3px,.5vw,7px) 0 var(--red);white-space:nowrap}
+.mast h1.logo{transform:none;text-shadow:none;white-space:normal;margin:6px auto 0;max-width:980px}
+.motto{font:400 clamp(22px,3.2vw,38px)/1.15 "Permanent Marker",cursive;color:var(--yel);text-align:center;margin:4px 0 0;transform:rotate(-1.5deg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;padding-block:36px 48px}
+.hero .cover{box-shadow:0 0 0 1px #000,14px 14px 0 var(--red);transform:rotate(-1.5deg)}
+.hero .side p{color:#D9D6CF;margin:14px 0 0}
+.hero .big{font:clamp(30px,3.6vw,46px)/1.1 "Dela Gothic One",sans-serif;color:var(--yel);margin:0}
+.hero .side .mono{font-size:13px;color:var(--mut)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--red);position:relative;z-index:5}
+nav.scroll a{flex:none;color:#fff;text-decoration:none;font:700 14px "IBM Plex Mono",monospace;padding:10px 14px;border:2px solid transparent;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:#fff;outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+/* brand */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);padding:20px}
+.card.light{background:var(--pearl);color:#0C0D10}
+.cap{font:500 13px "IBM Plex Mono",monospace;color:var(--mut);margin-top:10px}
+.card.light .cap{color:#555}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.sw button{all:unset;cursor:pointer;display:block;border:1px solid var(--line);background:var(--panel)}
+.sw button:focus-visible{outline:2px solid var(--yel)}
+.sw .chip{height:92px}
+.sw .t{padding:10px 12px;font:500 13px "IBM Plex Mono",monospace}
+.sw .t b{display:block;font:15px "Archivo Black",sans-serif;margin-bottom:2px}
+.type{display:grid;gap:14px}
+.type div{border-top:1px solid var(--line);padding-top:12px}
+/* galleries */
+.stick{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.minis figure,.plates figure{margin:0;background:#2A2D34;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.minis img{margin:auto;max-height:150px;object-fit:contain}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.plates figure img{margin:auto}
+.warn{border:2px solid var(--red);padding:18px 20px;margin-top:24px}
+.warn h3{color:#fff}
+/* magazine */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+.rail figure{flex:0 0 clamp(240px,30vw,360px);scroll-snap-align:start;margin:0}
+.rail img{box-shadow:0 0 0 1px #000}
+.rail figcaption{font:500 13px "IBM Plex Mono",monospace;color:var(--mut);margin-top:8px}
+.ctl{display:flex;gap:10px;margin-top:10px}
+.ctl button{font:700 14px "IBM Plex Mono",monospace;background:var(--ink);color:var(--bg);border:0;min-height:44px;padding:0 18px;cursor:pointer}
+.ctl button:focus-visible{outline:3px solid var(--yel)}
+/* playbook */
+.play{background:var(--pearl);color:#0C0D10}
+.play .head{border-color:#0C0D10}
+.play .lede{color:#333}
+.play .card{background:#fff;border-color:#D8D5CD}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tiers .price{font:34px "Archivo Black",sans-serif;color:var(--red);white-space:nowrap}
+ul.clean{margin:8px 0 0;padding-left:18px}
+ul.clean li{margin:4px 0}
+.time{display:grid;gap:0}
+.time div{display:grid;grid-template-columns:minmax(7.5em,max-content) minmax(0,1fr);gap:18px;padding:14px 0;border-top:2px solid #0C0D10}
+.time b{font:20px "Archivo Black",sans-serif;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #D8D5CD;vertical-align:top}
+th{font:700 13px "IBM Plex Mono",monospace;color:#555}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:600;border-top:2px solid #0C0D10}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
+.roles div{border-top:2px solid #0C0D10;padding-top:8px}
+footer{background:var(--red);color:#fff}
+footer .row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.serif{font-family:"Playfair Display",Georgia,serif;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.story blockquote{margin:0;font:400 clamp(24px,2.8vw,34px)/1.3 "Playfair Display",Georgia,serif;color:var(--ink)}
+.story .letter p{color:#D9D6CF;margin:0 0 14px;max-width:62ch}
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin-top:28px}
+.lines div{border-top:1px solid var(--bronze);padding-top:10px;font:400 20px/1.3 "Playfair Display",Georgia,serif}
+.lines div small{display:block;font:500 12px "IBM Plex Mono",monospace;color:var(--mut);margin-top:4px}
+.slaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.slaps figure{margin:0}
+@media(max-width:900px){.story,.slaps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.story{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.slaps{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--yel);color:#000;font:700 14px "IBM Plex Mono",monospace;padding:10px 16px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero .cover-wrap{grid-column:1/-1;grid-row:1;max-width:420px;margin:0 auto}.stick{grid-template-columns:minmax(0,1fr)}.tiers,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.grid2,.plates{grid-template-columns:minmax(0,1fr)}.time div{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:13px}th,td{padding:6px 4px}.stripe{width:92%}}
+@media(prefers-reduced-motion:no-preference){.hero .cover{transition:transform .4s}.hero .cover:hover{transform:rotate(0) scale(1.02)}}
+</style>
+</head>
+<body>
+<header class="band mast">
+ <div class="wrap">
+  <div class="top mono"><span>Grassroots street car culture</span><b>Club blueprint · 創刊号</b><span>Damansara</span></div>
+  <h1 class="logo" style="max-width:760px"><img src="b6/logo-wordmark.png" alt="Sentiment" width="1600" height="400"></h1>
+  <div class="hero">
+   <div class="side">
+    <p class="big" style="font-family:'Playfair Display',serif;color:var(--pearl)">Ingat asal.</p>
+    <p class="mono">Remember where you came from</p>
+    <p>Sentiment is grassroots car culture with a purpose. Once a month the convoy drives out to a shelter, an ulu kampung or an Orang Asli village with food and supplies. The drive is the fun part. The stop is the point.</p>
+   </div>
+   <div class="cover-wrap"><img class="cover" src="mg/p01.jpg" alt="Magazine cover: Sentiment Vol.01 with a white Honda CR-Z parked under an overpass at night"></div>
+   <div class="side">
+    <p class="big" style="font-family:'Playfair Display',serif;color:var(--pearl)">あの頃のまま</p>
+    <p class="mono">Just like back then</p>
+    <p>The feeling never left. A club for everyone who still has it, from the car parks of Damansara. Poster car: a pearl white Honda CR-Z.</p>
+   </div>
+  </div>
+ </div>
+</header>
+<nav class="scroll" aria-label="Sections">
+ <a href="#story">Story</a><a href="#purpose">Ingat Asal runs</a><a href="#brand">Brand</a><a href="#stickers">Stickers</a><a href="#plates">Frames and decals</a><a href="#magazine">Magazine</a><a href="#merch">Merch</a><a href="#club">Membership</a><a href="#meets">Meets</a><a href="#social">Social</a><a href="#costs">Costs</a>
+</nav>
+
+<section class="band" id="story" style="background:#14161A"><div class="wrap">
+ <div class="head"><h2 class="disp">The story</h2><span class="jp" style="color:var(--bronze)">草の根</span></div>
+ <div class="story">
+  <blockquote>Every car was someone's first love. Sentiment is for everyone who still feels it.</blockquote>
+  <div class="letter">
+   <p>Everybody has one. The poster on the bedroom wall. The sound of a car you heard before you saw it. The ride in the back seat that went on longer than it needed to, because whoever was driving loved the road.</p>
+   <p>Maybe it was your father, an uncle, a neighbour, an older cousin with a car he was always fixing. Maybe it was a magazine you read until the pages came loose. Somebody handed you the feeling, and it never left.</p>
+   <p>That's the grassroots of car culture. It doesn't start at a dealership or a racetrack. It starts with a feeling, passed from one person to the next, in garages, car parks and kopitiams.</p>
+   <p>Sentiment is for everyone who still has it. Any car, any budget. And we remember where we came from, rich or poor. Most of us didn't start with much, and plenty of people still don't.</p>
+   <p>So once a month the convoy leaves the city, boots full of rice and groceries, for people who could use a hand. We meet, we lepak, we look after our cars, each other and the people we meet along the way. Somewhere along the way, we pass it on.</p>
+  </div>
+ </div>
+ <div class="lines">
+  <div>Ingat asal.<small>Remember where you came from</small></div>
+  <div>The drive is the fun part. The stop is the point.<small>Run recaps, recruitment</small></div>
+  <div>Never grew out of it.<small>Tees, slap 11</small></div>
+  <div>The feeling never left.<small>Lanyard, magazine back cover</small></div>
+  <div>Rasa tu tak pernah hilang.<small>Slap 12</small></div>
+  <div>あの頃のまま<small>Just like back then</small></div>
+  <div>Not the fastest. The most felt.<small>Captions, recruitment</small></div>
+ </div>
+ <p class="cap">The full origin letter and manifesto lines are in story/origin.md.</p>
+</div></section>
+
+<section class="band" id="purpose"><div class="wrap">
+ <div class="head"><h2 class="disp">Ingat Asal runs</h2><span class="jp">原点を忘れない</span></div>
+ <p class="lede">The club's flagship and its reason to exist. One Sunday a month, a convoy drives out of the Klang Valley to feed, donate to and spend time with people who need it: a shelter, an ulu kampung, an Orang Asli village, a welfare home. We go with a partner who already knows the place and what people there need, and we enjoy the road on the way.</p>
+ <div class="grid3">
+  <div class="card"><h3>1 · Pick the stop</h3><div>A partner NGO, shelter, or village head (ketua kampung, or the Tok Batin in an Orang Asli village) tells us what's needed and when. We never just turn up. Two weeks out, the run is posted with a list.</div></div>
+  <div class="card"><h3>2 · Fill the boots</h3><div>Everyone who's coming pledges items from the list (rice, oil, tinned food, nappies, school supplies) or chip in to the run fund. Everything is sealed and halal so anyone can eat it. Perishables only if we cook on site with the partner.</div></div>
+  <div class="card"><h3>3 · Drive, give, stay</h3><div>Convoy out at legal speed, hand over through the partner, cook or serve if asked, sit down and talk. Lunch at a local stall on the way home, so the money stays in the area too.</div></div>
+ </div>
+ <div class="grid2" style="margin-top:24px">
+  <div class="card"><h3>Partners to approach first</h3><ul class="clean">
+   <li><b>Kechara Soup Kitchen</b>, a KL society that runs food aid and welcomes volunteer groups (<a href="https://www.kl-marathon.com/charity/official-charity-partners/kechara-soup-kitchen">profile</a>).</li>
+   <li><b>The Lost Food Project</b>, which rescues surplus food and sends it to charities (<a href="https://www.thestar.com.my/news/nation/2016/05/29/the-lost-food-project-getting-food-where-its-needed">The Star</a>).</li>
+   <li><b>Food Aid Foundation</b> and other food banks in the <a href="https://www.foodbanking.org/global-reach/malaysia/">Global FoodBanking</a> network.</li>
+   <li>For kampung and Orang Asli runs: the local NGO already working there, plus the village head. Orang Asli villages are looked after by JAKOA, so check with them too.</li></ul>
+   <p class="cap">These are suggestions to contact, not confirmed partners.</p></div>
+  <div class="card"><h3>Money, kept clean</h3><ul class="clean">
+   <li>No tins on the street or door to door. In Malaysia that needs a police licence under the House to House and Street Collections Act, so we collect only from people in the community, or give through the partner's own channel (<a href="https://nst.com.my/amp/news/nation/2024/07/1076299/only-65-companies-can-collect-donations">NST</a>).</li>
+   <li>A separate run fund. Two people from the core crew both sign off on every spend.</li>
+   <li>After every run, post what came in, what was bought and the receipts, in the group chat and on Instagram.</li>
+   <li>10% of the profit from every sticker, tee, keychain and frame goes into the run fund. Post the amount after every drop.</li>
+   <li>Registering with ROS later makes bigger fundraising and partner deals easier, and tax-deductible receipts need separate LHDN approval. Ask a professional before going there.</li></ul></div>
+ </div>
+ <div class="grid2" style="margin-top:24px">
+  <div class="card"><h3>On the ground</h3><ul class="clean">
+   <li>In Kuala Lumpur, City Hall asks anyone giving food to the homeless to register with DBKL and use its set points, such as the Medan Tuanku service centre and Anjung Kembar. We go through a registered partner (<a href="https://www.thestar.com.my/metro/metro-news/2025/12/11/register-with-city-hall-before-distributing-food">The Star, Dec 2025</a>).</li>
+   <li>Dignity first. No photos of faces without a clear yes, no posing with handouts, no kids on camera. Shoot the cars, the convoy and the work.</li>
+   <li>Ask before you bring. Give what was asked for, not what we'd like to give.</li>
+   <li>Quiet in the village: no revving, no music, park off the road and out of the way.</li></ul></div>
+  <div class="warn" style="margin-top:0"><h3>Convoy rules</h3><ul class="clean" style="margin:0">
+   <li>Groups of five or six cars, with a lead car and a sweep car that both know the route.</li>
+   <li>Legal speed, no overtaking within the convoy, no blocking junctions. Kampung and estate roads are slow roads.</li>
+   <li>Full tank before we leave the city, and a set fuel and toilet stop.</li>
+   <li>Low cars check the route first. If a road will eat a front lip, we park and walk or share cars.</li>
+   <li>One WhatsApp group for the run, with the address pinned and a first-aid kit in the sweep car.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="brand"><div class="wrap">
+ <div class="head"><h2 class="disp">Brand identity</h2><span class="jp">ブランド</span></div>
+ <p class="lede">For now the brand is type only. The house mark is SENTIMENT in Playfair Black caps over a hairline rule, with the motto in spaced serif. Merch and stickers don't stick to one logo: every drop sets the name in its own face, from brush script to gothic to condensed caps, the way 90s team gear mixed it up.</p>
+ <div class="grid2">
+  <figure class="card" style="margin:0;grid-column:1/-1;display:grid;place-items:center"><img src="b6/logo-lockup.png" alt="Main Sentiment lockup: serif SENTIMENT over a hairline rule with the motto, Damansara and センチメント" style="max-width:720px"><figcaption class="cap">House lockup. Banners, the magazine's back cover, letters to partners.</figcaption></figure>
+  <figure class="card light" style="margin:0;display:grid;place-items:center"><img src="b6/logo-wordmark-light.png" alt="Sentiment wordmark on light"><figcaption class="cap">Wordmark on light grounds.</figcaption></figure>
+  <figure class="card" style="margin:0;display:grid;place-items:center"><img src="b6/logo-wordmark.png" alt="Sentiment wordmark on black"><figcaption class="cap">Wordmark on black. Social headers, tees.</figcaption></figure>
+  <figure class="card" style="margin:0;display:grid;place-items:center"><img src="b6/logo-script.png" alt="Sentiment in brush script with Damansara below"><figcaption class="cap">Script version for glass, caps and anything casual.</figcaption></figure>
+  <figure class="card" style="margin:0;display:grid;place-items:center"><img src="b6/logo-crest.png" alt="Round crest with a serif S, ringed by SENTIMENT and DAMANSARA" style="max-width:300px"><figcaption class="cap">Crest with a serif S. Patches, avatars, the magazine.</figcaption></figure>
+  <figure class="card" style="margin:0;grid-column:1/-1"><img src="b6/merch-type-set.png" alt="Type set: SENTIMENT in twelve faces, including brush script, retro script, sign script, gothic, gothic caps, serif caps, serif italic, condensed, heavy italic, neon line, stencil and katakana"><figcaption class="cap">The type set. Each merch drop or sticker picks one of these faces for the name.</figcaption></figure>
+  <div class="card" style="grid-column:1/-1">
+   <h3>Colours</h3>
+   <div class="sw" id="sw"></div>
+   <p class="cap">Tap a colour to copy its hex. Gold, blue and pink are for stickers only.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="stickers" style="background:#1B1D22"><div class="wrap">
+ <div class="head"><h2 class="disp">Window slaps</h2><span class="jp">付録ステッカー</span></div>
+ <p class="lede">Twelve window slaps in the style of 90s Japanese drift-team stickers: script and serif names, split colours, team kanji and small print in the borders. Each is 25 × 7.5 cm on waterproof vinyl. The language stays clean, and nothing in the pack talks about speed.</p>
+ <div class="slaps"><figure><img loading="lazy" src="s/slap-01.png" alt="Window slap 01: Black and gold serif" width="1000" height="300"><figcaption class="cap">01 · Black and gold serif</figcaption></figure><figure><img loading="lazy" src="s/slap-02.png" alt="Window slap 02: Red script" width="1000" height="300"><figcaption class="cap">02 · Red script</figcaption></figure><figure><img loading="lazy" src="s/slap-03.png" alt="Window slap 03: Blue script" width="1000" height="300"><figcaption class="cap">03 · Blue script</figcaption></figure><figure><img loading="lazy" src="s/slap-04.png" alt="Window slap 04: センチ友の会, blue split" width="1000" height="300"><figcaption class="cap">04 · センチ友の会, blue split</figcaption></figure><figure><img loading="lazy" src="s/slap-05.png" alt="Window slap 05: Late Night Feelings" width="1000" height="300"><figcaption class="cap">05 · Late Night Feelings</figcaption></figure><figure><img loading="lazy" src="s/slap-06.png" alt="Window slap 06: Damansara Side Area" width="1000" height="300"><figcaption class="cap">06 · Damansara Side Area</figcaption></figure><figure><img loading="lazy" src="s/slap-07.png" alt="Window slap 07: Team 感情組" width="1000" height="300"><figcaption class="cap">07 · Team 感情組</figcaption></figure><figure><img loading="lazy" src="s/slap-08.png" alt="Window slap 08: Yellow split SENTIMENT" width="1000" height="300"><figcaption class="cap">08 · Yellow split SENTIMENT</figcaption></figure><figure><img loading="lazy" src="s/slap-09.png" alt="Window slap 09: Lepak Sampai Pagi" width="1000" height="300"><figcaption class="cap">09 · Lepak Sampai Pagi</figcaption></figure><figure><img loading="lazy" src="s/slap-10.png" alt="Window slap 10: House slap with a script panel" width="1000" height="300"><figcaption class="cap">10 · House slap</figcaption></figure><figure><img loading="lazy" src="s/slap-11.png" alt="Window slap 11: Never grew out of it" width="1000" height="300"><figcaption class="cap">11 · Never grew out of it</figcaption></figure><figure><img loading="lazy" src="s/slap-12.png" alt="Window slap 12: Rasa tu tak pernah hilang" width="1000" height="300"><figcaption class="cap">12 · Rasa tu tak pernah hilang</figcaption></figure></div>
+</div></section>
+
+
+
+<section class="band" id="plates"><div class="wrap">
+ <div class="head"><h2 class="disp">Plate frames and glass decals</h2><span class="jp">準備中</span></div>
+ <p class="lede">Coming soon. New designs are on the way.</p>
+ <p class="cap">When they land, plate frames will follow the JPJ rules under the Road Transport Act 1987: the frame goes around a standard plate and never covers or tints a character.</p>
+</div></section>
+
+<section class="band" id="magazine" style="background:#1B1D22"><div class="wrap">
+ <div class="head"><h2 class="disp">Sentiment Vol.01</h2><span class="jp">創刊号</span></div>
+ <p class="lede">A 12-page A4 issue in the spirit of the 90s tuning monthlies, with your CR-Z on the cover and as the feature car. <a href="sentiment-vol01.pdf">Download the PDF</a>.</p>
+ <div class="rail" id="rail"></div>
+ <div class="ctl"><button type="button" id="prev" aria-label="Previous pages">← Prev</button><button type="button" id="next" aria-label="Next pages">Next →</button></div>
+</div></section>
+
+<section class="band" id="merch"><div class="wrap">
+ <div class="head"><h2 class="disp">Sentiment Supply</h2><span class="jp">グッズ</span></div>
+ <div class="stick">
+  <div><img src="b6/merch-sheet.png" alt="Merch: black tee with a small retro-script chest name, tee back with a big gothic Sentiment, a 12-slap sticker pack, and four keychains: a red Remove Before Meet tag, black acrylic in brush script, white acrylic in gothic and black leather in serif caps"></div>
+  <div class="scroll"><table>
+   <thead><tr><th>Item, drop 01</th><th class="n">Qty</th><th class="n">Sell</th></tr></thead>
+   <tbody id="merchT"></tbody>
+  </table>
+  <p class="cap">Sell prices are suggestions. 10% of the profit from every sale goes to the Ingat Asal run fund.</p></div>
+ </div>
+</div></section>
+
+<section class="band play" id="club"><div class="wrap">
+ <div class="head"><h2 class="disp">Open community</h2><span class="jp">誰でも</span></div>
+ <p class="lede">No fees, no sign-up, no membership numbers. Sentiment is an open community: anyone can turn up to a meet or a run, with any car or no car at all. The ten rules apply to everyone who comes, and rule one is never negotiable.</p>
+ <div class="tiers">
+  <div class="card"><h3>Who</h3><div class="price">Anyone</div><ul class="clean"><li>Any car, any budget, any background</li><li>Families and people without a car yet</li></ul></div>
+  <div class="card"><h3>Costs</h3><div class="price">Nothing</div><ul class="clean"><li>Meets and runs are free to join</li><li>Merch is optional, and 10% of its profit goes to the runs</li></ul></div>
+  <div class="card"><h3>How</h3><div class="price">Show up</div><ul class="clean"><li>Join the group chat for dates</li><li>Come to a meet or a run, say hi, help out</li></ul></div>
+ </div>
+ <h3 style="margin-top:32px">Core crew</h3>
+ <p style="margin:0 0 8px;color:#333">A few volunteers keep things running. Not a ranking, just who does what.</p>
+ <div class="roles" id="roles"></div>
+ <p class="cap" style="color:#555">If the community grows and you want to raise money more widely, registering a society with the Registrar of Societies (ROS) needs seven Malaysian citizens in committee roles, a Bahasa Malaysia constitution and an address. Fees are about RM60 and review can take months (<a style="color:var(--red)" href="https://www.bestar-asia.com/post/reply-to-inquiry-regarding-malaysian-society-registration-ros">Bestar summary</a>). Not needed to start.</p>
+</div></section>
+
+<section class="band play" id="meets" style="padding-top:0"><div class="wrap">
+ <div class="head"><h2 class="disp">Meet formats</h2><span class="jp">走り方</span></div>
+ <div class="grid3" id="fmts"></div>
+ <div class="card" style="margin-top:24px"><h3>Every meet, every time</h3><ul class="clean">
+  <li>Written permission from the venue, and a named contact on the night.</li>
+  <li>Two marshals in vests at the entrance. Arrival window, then the gate closes.</li>
+  <li>No revving, launches or music battles. Staggered exits, two cars a minute.</li>
+  <li>Bin bags out at the end; the venue looks better than when we came.</li>
+  <li>Track sessions: Sepang has listed car open track sessions at RM318 and raised rental rates by up to 45% in 2024, so budget RM320 to RM460 a session and confirm with the track office (<a style="color:var(--red)" href="https://sepangcircuit.com/events/race-events/general-news/news/sic-open-track-days-for-cars-bikes">SIC</a>, <a style="color:var(--red)" href="https://paultan.org/2024/01/15/petronas-sepang-international-circuit-2024-track-rental-rates-raised-by-up-to-45-effective-april-1/">paultan.org</a>).</li>
+ </ul></div>
+</div></section>
+
+<section class="band" id="social"><div class="wrap">
+ <div class="head"><h2 class="disp">Social presence</h2><span class="jp">発信</span></div>
+ <div class="grid2">
+  <div class="card"><h3>Where</h3><ul class="clean">
+   <li><b>Instagram</b>, the main grid. Handle ideas: sentiment.kd, sentimentkd, sentiment.club. Check availability and grab the same one on TikTok.</li>
+   <li><b>TikTok</b> for meet recaps and photo-run clips, all at legal speed.</li>
+   <li><b>WhatsApp community</b>, open to anyone: one chat for announcements, one for banter.</li>
+   <li><b>Hashtags</b>: #sentimentdamansara #grassrootsstreetcarculture #ingatasal</li></ul></div>
+  <div class="card"><h3>What to post</h3><ul class="clean">
+   <li><b>Run recaps</b>: the convoy, the road, what we brought and the receipts. Faces only with permission.</li>
+   <li><b>Car files</b>: one car, three photos, the owner's story in a caption.</li>
+   <li><b>Night light</b>: a static shot under city lights, shot like the cover.</li>
+   <li><b>Magazine pages</b>: drop a spread as a carousel.</li>
+   <li><b>Meet recaps</b>: a 20-second edit the morning after.</li>
+   <li><b>Garage day</b>: short how-tos from the workshop.</li></ul>
+   <p class="cap">Rhythm: three grid posts a week, stories at every meet, two short videos a week. Never post someone's plate without asking.</p></div>
+ </div>
+</div></section>
+
+
+
+<section class="band play" id="costs" style="padding-top:0"><div class="wrap">
+ <div class="head"><h2 class="disp">Starter budget</h2><span class="jp">予算</span></div>
+ <p class="lede" id="costLede"></p>
+ <div class="scroll"><table>
+  <thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Low</th><th class="n">High</th></tr></thead>
+  <tbody id="costT"></tbody>
+  <tfoot><tr><td>Total</td><td></td><td class="n" id="lo"></td><td class="n" id="hi"></td></tr></tfoot>
+ </table></div>
+ <p class="cap" style="color:#555">Rough estimates in ringgit for small runs in the Klang Valley. Get two or three quotes for each item before ordering.</p>
+</div></section>
+
+<footer class="band" style="background:var(--bg);border-top:3px solid var(--red)"><div class="wrap row">
+ <img src="b6/logo-lockup.png" alt="Sentiment lockup" style="max-width:320px">
+ <p class="mono" style="margin:0">Grassroots street car culture · Damansara<br><span style="color:var(--mut)">The feeling never left.</span></p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const colours=[["Ink","#0C0D10","Ground, text"],["Pearl","#F3F1EC","The CR-Z's paint"],["Signal red","#D7261E","Stripes, 感, accents"],["Bronze","#A9824E","Wheel faces"],["Steel","#8E9399","Rims, fine print"],["Mag yellow","#FFD200","Prices, cover lines"],["Gold","#E2B33C","Slap 01, founding tags"],["Team blue","#1F3E9E","Slaps 03, 04"],["Pink","#E58FB1","Slap 05"]];
+const sw=document.getElementById("sw");
+sw.innerHTML=colours.map(([n,h,u])=>`<button type="button" data-h="${h}"><div class="chip" style="background:${h}"></div><div class="t"><b>${n}</b>${h} · ${u}</div></button>`).join("");
+const toast=document.getElementById("toast");
+let tt;
+sw.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const h=b.dataset.h;const done=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1400)};try{navigator.clipboard.writeText(h).then(()=>done("Copied "+h),()=>done(h))}catch(err){done(h)}});
+
+const pages=["Cover","Contents and editor's letter: The feeling never left","Feature opener: Pearl under concrete","Feature: spec sheet","How we run","The calendar","Ten rules and how to join","Plates, legally","Sentiment Supply","Sticker sheet pull-out","Your car next","Back cover"];
+const rail=document.getElementById("rail");
+rail.innerHTML=pages.map((p,i)=>{const n=String(i+1).padStart(2,"0");return `<figure><img loading="lazy" src="mg/p${n}.jpg" alt="Magazine page ${n}: ${p}" width="900" height="1273"><figcaption>${n} · ${p}</figcaption></figure>`}).join("");
+const step=d=>{const f=rail.querySelector("figure");const w=f?f.getBoundingClientRect().width+16:300;rail.scrollBy({left:d*w,behavior:"smooth"})};
+document.getElementById("prev").addEventListener("click",()=>step(-1));
+document.getElementById("next").addEventListener("click",()=>step(1));
+rail.tabIndex=0;rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+
+const merch=[["Tee, script chest, gothic back",50,69],["Sticker pack, 12 slaps",50,18],["Remove Before Meet key tag",100,19],["Acrylic keychain, brush script or gothic",100,15],["Leather keychain, serif caps",50,25],["Magazine Vol.01, printed",50,12.9]];
+const rm=v=>"RM"+(Number.isInteger(v)?v.toLocaleString("en-MY"):v.toFixed(2));
+document.getElementById("merchT").innerHTML=merch.map(([a,q,p])=>`<tr><td>${a}</td><td class="n">${q}</td><td class="n">${rm(p)}</td></tr>`).join("");
+
+const roles=[["Organiser","Sets direction, owns venue relationships."],["Calendar","Dates, the group chat, reminders."],["Run fund","Merch money, the 10%, receipts."],["Events lead","Venues, marshals, track bookings."],["Media lead","Photos, video, the magazine."],["Runs lead","Partners, run lists, the run fund with the treasurer."],["Merch lead","Printers, stock, the shop table."],["Safety marshal","Runs the meet rules on the night."]];
+document.getElementById("roles").innerHTML=roles.map(([a,b])=>`<div><h3>${a}</h3><div>${b}</div></div>`).join("");
+
+const fmts=[["深夜会","Night meet","Monthly, Saturday 10 PM to 1 AM. Static meet in a permitted car park: rooftop or café lot."],["原点","Ingat Asal run","The flagship. Monthly Sunday convoy to a shelter, ulu kampung or Orang Asli village with a partner. Food, supplies, time."],["走行会","Track day","Quarterly at Sepang or an organised sprint. Helmet, tow hook, tech check, waiver."],["珈琲","Cars and kopi","Monthly Sunday breakfast. The easy way in for new people and stock cars."],["整備","Garage day","Wrench share at a partner workshop: installs, oil changes, detailing."],["撮影","Shoot night","Two or three cars, one location, shot for the next issue's feature."]];
+document.getElementById("fmts").innerHTML=fmts.map(([j,a,b])=>`<div class="card"><div class="jp" style="font-size:30px">${j}</div><h3>${a}</h3><div>${b}</div></div>`).join("");
+
+
+const costs=[["Vinyl window slaps, 12 designs","600",700,1300],["Tees, black, front and back print","50",1250,2000],["Remove Before Meet key tags","100",200,400],["Acrylic keychains, two designs","100",300,600],["Leather keychains, debossed","50",400,750],["Ingat Asal run #1: food and supplies for about 50 people","1",500,1000],["Magazine print, 12 pages A4 colour","50",500,900],["Launch meet: venue minimum spend, drinks","1",300,800],["Photographer and video for launch","1",300,800],["ROS registration fees, later","1",60,60]];
+document.getElementById("costT").innerHTML=costs.map(([a,q,l,h])=>`<tr><td>${a}</td><td class="n">${q}</td><td class="n">${rm(l)}</td><td class="n">${rm(h)}</td></tr>`).join("");
+const lo=costs.reduce((s,c)=>s+c[2],0),hi=costs.reduce((s,c)=>s+c[3],0);
+document.getElementById("lo").textContent=rm(lo);document.getElementById("hi").textContent=rm(hi);
+const sellout=merch.reduce((s,[a,q,p])=>s+q*p,0);
+document.getElementById("costLede").textContent=`About ${rm(lo)} to ${rm(hi)} to get going properly. Selling half of drop 01 at the prices above brings in about ${rm(Math.round(sellout/2/10)*10)} before costs, and 10% of the profit goes to the run fund. Meets and runs stay free, so the rest of the start-up money comes from merch, the crew and friends.`;
+}
+</script>
+</body>
+</html>
