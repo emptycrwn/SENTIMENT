@@ -123,11 +123,12 @@ footer .row{display:flex;justify-content:space-between;align-items:center;gap:20
 .fx-slaps,.fx-mag{display:none;position:relative;margin:0 0 24px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#262932,#121318 75%)}
 .fx .fx-slaps{display:block;height:clamp(300px,46vw,480px)}
 .fx .fx-mag{display:block;height:clamp(340px,50vw,560px)}
+@media(max-width:600px){.fx .fx-slaps{height:440px}.fx .fx-mag{height:360px}}
 .fx-slaps>canvas,.fx-mag>canvas{position:absolute;inset:0;display:block}
 .fx-tip{position:absolute;left:12px;top:10px;z-index:1;font-size:11px;letter-spacing:.2em;color:var(--yel);pointer-events:none}
 .spin-stage{position:relative;aspect-ratio:16/9;background:#5f6261;cursor:grab;touch-action:pan-y;user-select:none;outline:none}
 .spin-stage:active{cursor:grabbing}.spin-stage:focus-visible{box-shadow:inset 0 0 0 3px var(--yel)}
-.spin-stage img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.spin-stage img{width:100%;height:100%;object-fit:cover;pointer-events:none}.spin-stage img[hidden]{display:none}
 .spin-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .spin-wip{position:absolute;left:10px;top:10px;font:700 11px/1 "IBM Plex Mono",monospace;letter-spacing:.2em;background:#0B0B0D;color:#FFE14D;padding:6px 8px}
 .spin-hint{position:absolute;right:12px;top:12px;font-size:11px;letter-spacing:.18em;color:#F3F1EC;opacity:.8}
@@ -135,7 +136,7 @@ footer .row{display:flex;justify-content:space-between;align-items:center;gap:20
 .spin-btns button,.spin-btns a{font:700 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;background:#0B0B0D;color:#F3F1EC;border:0;padding:10px 12px;cursor:pointer;text-decoration:none;min-height:36px;display:flex;align-items:center}
 .spin-btns button:focus-visible,.spin-btns a:focus-visible{outline:2px solid var(--yel)}
 .spin-stage.live .spin-btns{left:auto;right:10px;top:10px;bottom:auto;transform:none}.spin-stage.live .spin-hint,.spin-stage.live .spin-wip,.spin-stage.live #spinPlay,.spin-stage.live #spinFull{display:none}
-@media(max-width:600px){.spin-stage{aspect-ratio:4/3}.spin-hint{display:none}}
+@media(max-width:600px){.spin-stage{aspect-ratio:auto;display:flex;flex-direction:column}.spin-stage img{height:auto;aspect-ratio:16/9}.spin-stage iframe{position:static;height:min(72vh,560px)}.spin-hint{display:none}.spin-btns,.spin-stage.live .spin-btns{position:static;transform:none;padding:10px;background:#0B0B0D;justify-content:center}.spin-btns button,.spin-btns a{padding:10px 10px}}
 </style>
 </head>
 <body>
@@ -230,11 +231,11 @@ footer .row{display:flex;justify-content:space-between;align-items:center;gap:20
  <div class="head"><h2 class="disp">Brand identity</h2><span class="jp">ブランド</span></div>
  <p class="lede">For now the brand is type only. The house mark is SENTIMENT in Playfair Black caps over a hairline rule, with the motto in spaced serif. Merch and stickers don't stick to one logo: every drop sets the name in its own face, from brush script to gothic to condensed caps, the way 90s team gear mixed it up.</p>
  <div class="grid2">
-  <figure class="card" style="margin:0;grid-column:1/-1;display:grid;place-items:center"><img src="b6/logo-lockup.png" alt="Main Sentiment lockup: serif SENTIMENT over a hairline rule with the motto, Damansara and センチメント" style="max-width:720px"><figcaption class="cap">House lockup. Banners, the magazine's back cover, letters to partners.</figcaption></figure>
+  <figure class="card" style="margin:0;grid-column:1/-1;display:grid;place-items:center"><img src="b6/logo-lockup.png" alt="Main Sentiment lockup: serif SENTIMENT over a hairline rule with the motto, Damansara and センチメント" style="width:min(100%,720px)"><figcaption class="cap">House lockup. Banners, the magazine's back cover, letters to partners.</figcaption></figure>
   <figure class="card light" style="margin:0;display:grid;place-items:center"><img src="b6/logo-wordmark-light.png" alt="Sentiment wordmark on light"><figcaption class="cap">Wordmark on light grounds.</figcaption></figure>
   <figure class="card" style="margin:0;display:grid;place-items:center"><img src="b6/logo-wordmark.png" alt="Sentiment wordmark on black"><figcaption class="cap">Wordmark on black. Social headers, tees.</figcaption></figure>
   <figure class="card" style="margin:0;display:grid;place-items:center"><img src="b6/logo-script.png" alt="Sentiment in brush script with Damansara below"><figcaption class="cap">Script version for glass, caps and anything casual.</figcaption></figure>
-  <figure class="card" style="margin:0;display:grid;place-items:center"><img src="b6/logo-crest.png" alt="Round crest with a serif S, ringed by SENTIMENT and DAMANSARA" style="max-width:300px"><figcaption class="cap">Crest with a serif S. Patches, avatars, the magazine.</figcaption></figure>
+  <figure class="card" style="margin:0;display:grid;place-items:center"><img src="b6/logo-crest.png" alt="Round crest with a serif S, ringed by SENTIMENT and DAMANSARA" style="width:min(100%,300px)"><figcaption class="cap">Crest with a serif S. Patches, avatars, the magazine.</figcaption></figure>
   <figure class="card" style="margin:0;grid-column:1/-1"><img src="b6/merch-type-set.png" alt="Type set: SENTIMENT in twelve faces, including brush script, retro script, sign script, gothic, gothic caps, serif caps, serif italic, condensed, heavy italic, neon line, stencil and katakana"><figcaption class="cap">The type set. Each merch drop or sticker picks one of these faces for the name.</figcaption></figure>
   <div class="card" style="grid-column:1/-1">
    <h3>Colours</h3>

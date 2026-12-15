@@ -16,7 +16,7 @@ function stage(host, { alpha = true, fov = 40, onFrame, onResize }) {
   r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); r.outputColorSpace = THREE.SRGBColorSpace;
   r.domElement.className = 'fx-canvas'; host.prepend(r.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, 1, 0.1, 400);
-  const size = () => { const w = host.clientWidth, h = host.clientHeight; r.setSize(w, h, false); r.domElement.style.width = w + 'px'; r.domElement.style.height = h + 'px'; cam.aspect = w / Math.max(h, 1); cam.updateProjectionMatrix(); onResize?.(w, h); };
+  const size = () => { const w = host.clientWidth, h = host.clientHeight; r.setSize(w, h, false); r.domElement.style.width = w + 'px'; r.domElement.style.height = h + 'px'; cam.aspect = w / Math.max(h, 1); cam.updateProjectionMatrix(); onResize?.(w, h, cam); };
   new ResizeObserver(size).observe(host); size();
   const clock = new THREE.Clock(); let on = false;
   const loop = () => { const dt = Math.min(clock.getDelta(), 0.05); onFrame(dt, clock.elapsedTime); r.render(scene, cam); };
@@ -81,7 +81,7 @@ const tex = src => { const t = TL.load(src); t.colorSpace = THREE.SRGBColorSpace
   const imgs = [...grid.querySelectorAll('img')].map(i => i.getAttribute('src'));
   const cards = []; let pick = null;
   const { scene, cam, el } = stage(host, {
-    fov: 35, onFrame(dt, t) {
+    fov: 35, onResize(w, h, c) { const nar = w < 600; c.position.z = nar ? Math.max(16.7, 17.4 / (w / h)) : Math.max(14, 25 / (w / h)); }, onFrame(dt, t) {
       for (const k of cards) {
         const want = k === pick;
         k.f += ((want ? 1 : 0) - k.f) * Math.min(1, dt * 5);
@@ -92,7 +92,7 @@ const tex = src => { const t = TL.load(src); t.colorSpace = THREE.SRGBColorSpace
       scene.rotation.y += ((pointer.x * 0.12) - scene.rotation.y) * 0.05; scene.rotation.x += ((pointer.y * 0.06) - scene.rotation.x) * 0.05;
     }
   });
-  cam.position.set(0, 0, 14);
+  cam.position.x = 0; cam.position.y = 0; if (!cam.position.z) cam.position.z = 14;
   scene.add(new THREE.AmbientLight(0xffffff, 1.6)); const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(3, 4, 6); scene.add(dl);
   imgs.forEach((src, i) => {
     const geo = new THREE.PlaneGeometry(3.2, 3.2 * 0.3, 24, 1);
@@ -101,8 +101,8 @@ const tex = src => { const t = TL.load(src); t.colorSpace = THREE.SRGBColorSpace
     const mat = new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.32, metalness: 0.05, side: THREE.DoubleSide });
     TL.load(src, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; mat.map = t; mat.needsUpdate = true; geo.scale(1, t.image.height / t.image.width / 0.3, 1); });
     const m = new THREE.Mesh(geo, mat);
-    const col = i % 5, row = Math.floor(i / 5);
-    const k = { m, home: new THREE.Vector3((col - 2) * 3.4 + (row % 2) * 1.2, 1.9 - row * 1.9, -Math.random() * 3), ph: Math.random() * 6, rz: (Math.random() - 0.5) * 0.3, f: 0 };
+    const NC = host.clientWidth < 600 ? 3 : 5, col = i % NC, row = Math.floor(i / NC), NR = Math.ceil(imgs.length / NC);
+    const k = { m, home: new THREE.Vector3((col - (NC - 1) / 2) * 3.4 + (row % 2) * (NC === 3 ? 0.5 : 1.2), (NR - 1) / 2 * 1.9 - row * 1.9, -Math.random() * 3), ph: Math.random() * 6, rz: (Math.random() - 0.5) * 0.3, f: 0 };
     m.userData.k = k; scene.add(m); cards.push(k);
   });
   const ray = new THREE.Raycaster(), v = new THREE.Vector2();
@@ -124,14 +124,14 @@ const tex = src => { const t = TL.load(src); t.colorSpace = THREE.SRGBColorSpace
   host.innerHTML = '<span class="fx-tip mono">DRAG TO FLIP THROUGH · TAP A PAGE TO OPEN</span>'; sec.insertBefore(host, rail);
   const PG = [1, 2, 3, 4, 6, 7, 8, 10, 11, 12], N = PG.length, R = 6.2, pages = []; let rot = 0, vel = reduce ? 0 : 0.12, drag = null, moved = 0;
   const { scene, cam, el } = stage(host, {
-    fov: 32, onFrame(dt) {
+    fov: 32, onResize(w, h, c) { c.position.z = Math.max(17.5, 24 / (w / h)); }, onFrame(dt) {
       if (!drag) { rot += vel * dt; vel += ((reduce ? 0 : 0.12) - vel) * Math.min(1, dt * 0.8); }
       ring.rotation.y = rot;
       for (const p of pages) { const w = p.getWorldPosition(new THREE.Vector3()); p.material.opacity = THREE.MathUtils.clamp((w.z + R) / (2 * R) * 1.1, 0.18, 1); }
       cam.position.x += (pointer.x * 0.8 - cam.position.x) * 0.05; cam.lookAt(0, 0, 0);
     }
   });
-  cam.position.set(0, 1.4, 17.5);
+  cam.position.x = 0; cam.position.y = 1.4; if (!cam.position.z) cam.position.z = 17.5;
   const ring = new THREE.Group(); scene.add(ring);
   for (let i = 0; i < N; i++) {
     const n = String(PG[i]).padStart(2, '0');
