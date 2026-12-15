@@ -1,8 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentiment CR-Z</title>
 <style>html,body{margin:0;background:#b9bcc1;overflow:hidden;font:11px/1.4 ui-monospace,Menlo,monospace;color:#0c0d10}canvas{display:block;touch-action:none}
-#load{position:fixed;inset:0;display:grid;place-items:center;letter-spacing:.2em}#cr{position:fixed;left:10px;bottom:8px;right:10px;opacity:.7;pointer-events:auto}#cr a{color:inherit}#wip{position:fixed;left:10px;top:8px;background:#0c0d10;color:#FFE14D;padding:4px 8px;letter-spacing:.2em;font-weight:700}#hint{position:fixed;right:10px;top:8px;opacity:.6;letter-spacing:.15em}</style>
+#load{position:fixed;inset:0;display:grid;place-items:center;letter-spacing:.2em}#cr{position:fixed;left:10px;bottom:8px;right:10px;opacity:.7;pointer-events:auto}#cr a{color:inherit}#wip{position:fixed;left:10px;top:8px;background:#0c0d10;color:#FFE14D;padding:4px 8px;letter-spacing:.2em;font-weight:700}#hint{position:fixed;right:10px;top:8px;opacity:.6;letter-spacing:.15em}#vb{position:fixed;left:50%;top:40px;width:max-content;max-width:calc(100% - 20px);transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#vb button{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;background:#0c0d10;color:#F3F1EC;border:0;padding:9px 11px;cursor:pointer;min-height:32px;opacity:.88}@media(max-width:560px){#hint{display:none}#vb button{padding:8px 8px}}#vb button[aria-pressed=true]{background:#FFE14D;color:#0c0d10}#vb button:focus-visible{outline:2px solid #FFE14D}</style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script></head>
 <body><div id="load">LOADING CR-Z…</div><div id="wip">WIP · WORK IN PROGRESS</div><div id="hint">DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM</div>
+<div id="vb" role="toolbar" aria-label="Camera"><button data-v="side">SIDE</button><button data-v="fq">FRONT ¾</button><button data-v="rq">REAR ¾</button><button data-v="front">FRONT</button><button data-v="back">REAR</button><button data-v="top">TOP</button><button id="spin" aria-pressed="true">SPIN</button></div>
 <div id="cr">Car model: "2011 Honda CR-Z" by Ddiaz Design (Sketchfab), licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Modified by Sentiment (livery, wheels, aero, spoiler, exhaust). Non-commercial display only. Rendered with three.js (MIT).</div>
 <script type="module">
 import * as THREE from 'three';
@@ -10,7 +11,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-const q = new URLSearchParams(location.search.length > 1 ? location.search : '?view=fq&liv=plain&rb=0&wing=1&drop=0.095&bg=b9bcc1&sh=0.55&lips=1&wst=d&wingc=w&cam=3&nodiff=1&whl=2&lipst=2');
+const q = new URLSearchParams(location.search.length > 1 ? location.search : '?view=fq&liv=v2&rb=0&wing=1&drop=0.095&bg=b9bcc1&sh=0.55&lips=1&wst=d&wingc=w&cam=3&nodiff=1&whl=2&lipst=2');
 const LIVE = true;
 let W = innerWidth, H = innerHeight; const _v0 = 0, view = q.get('view') || 'side';
 const liv = q.get('liv');           // livery name in tex/: tex/<liv>-L.png (front at left) and tex/<liv>-R.png (front at right)
@@ -404,9 +405,31 @@ if (view === 'orthoF' || view === 'orthoB') {
 const ctl = new OrbitControls(cam, renderer.domElement);
 ctl.target.set(ctr.x, 0.5, ctr.z); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.enablePan = false;
 ctl.minDistance = 4; ctl.maxDistance = 14; ctl.minPolarAngle = 0.25; ctl.maxPolarAngle = Math.PI / 2 - 0.04;
-ctl.autoRotate = true; ctl.autoRotateSpeed = 0.8; ctl.addEventListener('start', () => { ctl.autoRotate = false; });
+ctl.autoRotate = true; ctl.autoRotateSpeed = 0.8;
 ctl.update();
 addEventListener('resize', () => { W = innerWidth; H = innerHeight; renderer.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix(); });
 document.getElementById('load')?.remove();
-renderer.setAnimationLoop(() => { ctl.update(); renderer.render(scene, cam); });
+// camera presets: smooth fly between angles (direction from the car, distance kept in range)
+const P = { side: [1, 0.06, 0], fq: [0.62, 0.1, 0.66], rq: [-0.6, 0.11, -0.66], front: [0, 0.1, 1], back: [0, 0.12, -1], top: [0.35, 0.92, 0.2] };
+let fly = null; const spinB = document.getElementById('spin');
+const setSpin = on => { ctl.autoRotate = on; spinB.setAttribute('aria-pressed', on); };
+ctl.addEventListener('start', () => { fly = null; setSpin(false); });
+document.getElementById('vb').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b === spinB) { setSpin(!ctl.autoRotate); return; }
+  const d = new THREE.Vector3(...P[b.dataset.v]).normalize();
+  const r = Math.max(cam.isPerspectiveCamera ? 11.5 : 12, ctl.minDistance);
+  fly = { from: cam.position.clone().sub(ctl.target), to: d.multiplyScalar(r), t: 0 }; setSpin(false);
+});
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (fly) {
+    fly.t = Math.min(1, fly.t + dt / 1.1); const k = fly.t < 0.5 ? 4 * fly.t ** 3 : 1 - (-2 * fly.t + 2) ** 3 / 2;
+    const a = fly.from.clone().normalize(), b = fly.to.clone().normalize(), len = THREE.MathUtils.lerp(fly.from.length(), fly.to.length(), k);
+    const v = a.lerp(b, k); if (v.lengthSq() < 1e-4) v.set(0, 1, 0); v.normalize().multiplyScalar(len);
+    cam.position.copy(ctl.target).add(v); if (fly.t >= 1) fly = null;
+  }
+  ctl.update(); renderer.render(scene, cam);
+});
 </script></body></html>

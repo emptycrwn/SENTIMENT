@@ -116,6 +116,15 @@ footer .row{display:flex;justify-content:space-between;align-items:center;gap:20
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero .cover-wrap{grid-column:1/-1;grid-row:1;max-width:420px;margin:0 auto}.stick{grid-template-columns:minmax(0,1fr)}.tiers,.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.grid2,.plates{grid-template-columns:minmax(0,1fr)}.time div{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:13px}th,td{padding:6px 4px}.stripe{width:92%}}
 @media(prefers-reduced-motion:no-preference){.hero .cover{transition:transform .4s}.hero .cover:hover{transform:rotate(0) scale(1.02)}}
+/* three.js layers (fx.js) */
+.mast{position:relative;overflow:hidden;isolation:isolate}
+.mast>.fx-canvas{position:absolute;inset:0;z-index:-1;opacity:.75;pointer-events:none}
+.mast::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 45%,rgba(12,13,16,.55),rgba(12,13,16,.15) 70%);pointer-events:none}
+.fx-slaps,.fx-mag{display:none;position:relative;margin:0 0 24px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#262932,#121318 75%)}
+.fx .fx-slaps{display:block;height:clamp(300px,46vw,480px)}
+.fx .fx-mag{display:block;height:clamp(340px,50vw,560px)}
+.fx-slaps>canvas,.fx-mag>canvas{position:absolute;inset:0;display:block}
+.fx-tip{position:absolute;left:12px;top:10px;z-index:1;font-size:11px;letter-spacing:.2em;color:var(--yel);pointer-events:none}
 </style>
 </head>
 <body>
@@ -226,7 +235,7 @@ footer .row{display:flex;justify-content:space-between;align-items:center;gap:20
 
 <section class="band" id="car" style="background:#14161A"><div class="wrap">
  <div class="head"><h2 class="disp">The car <span style="display:inline-block;vertical-align:middle;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;background:#FFE14D;color:#0B0B0D;padding:5px 8px;margin-left:10px">WIP</span></h2><span class="jp">草の根</span></div>
- <p class="lede">Work in progress. The poster car, a pearl white CR-Z ZF1 in the Sentiment livery, on white Advan GTs with a ducktail and a titanium exhaust. Drag to spin it round, pinch or scroll to zoom. The build isn't final and will keep changing.</p>
+ <p class="lede">Work in progress. The poster car, a pearl white CR-Z ZF1 in the new Sentiment livery: grassroots on the front fender, the Mugen, A-Spec and Made with love stack on the door, and the Sentiment script with the website stretched from the door to the tail. White Advan GTs, a ducktail and a titanium exhaust. Drag to spin it, pinch or scroll to zoom, or jump between angles with the buttons. The build isn't final and will keep changing.</p>
  <figure class="card" style="margin:0;padding:0;overflow:hidden"><iframe src="crz/" title="Rotatable 3D Sentiment CR-Z, work in progress" loading="lazy" style="display:block;width:100%;height:min(70vh,620px);border:0;background:#b9bcc1"></iframe>
  <figcaption class="cap">WIP 3D render. <a href="crz/" target="_blank" rel="noopener" style="color:inherit">Open full screen</a>. Car model: "2011 Honda CR-Z" by Ddiaz Design (Sketchfab), CC BY-NC-SA 4.0, modified by Sentiment; shown for non-commercial display only.</figcaption></figure>
 </div></section>
@@ -364,5 +373,7 @@ const sellout=merch.reduce((s,[a,q,p])=>s+q*p,0);
 document.getElementById("costLede").textContent=`About ${rm(lo)} to ${rm(hi)} to get going properly. Selling half of drop 01 at the prices above brings in about ${rm(Math.round(sellout/2/10)*10)} before costs, and 10% of the profit goes to the run fund. Meets and runs stay free, so the rest of the start-up money comes from merch, the crew and friends.`;
 }
 </script>
+<script type="importmap">{"imports":{"three":"./crz/lib/three.module.min.js"}}</script>
+<script type="module" src="fx.js"></script>
 </body>
 </html>
