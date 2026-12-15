@@ -1,17 +1,19 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentiment CR-Z</title>
-<style>html,body{margin:0;background:#b9bcc1;overflow:hidden;font:11px/1.4 ui-monospace,Menlo,monospace;color:#0c0d10}canvas{display:block;touch-action:none}
+<style>html,body{margin:0;background:#5f6261;overflow:hidden;font:11px/1.4 ui-monospace,Menlo,monospace;color:#e9e9e6}canvas{display:block;touch-action:none}
 #load{position:fixed;inset:0;display:grid;place-items:center;letter-spacing:.2em}#cr{position:fixed;left:10px;bottom:8px;right:10px;opacity:.7;pointer-events:auto}#cr a{color:inherit}#wip{position:fixed;left:10px;top:8px;background:#0c0d10;color:#FFE14D;padding:4px 8px;letter-spacing:.2em;font-weight:700}#hint{position:fixed;right:10px;top:8px;opacity:.6;letter-spacing:.15em}#vb{position:fixed;left:50%;top:40px;width:max-content;max-width:calc(100% - 20px);transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#vb button{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;background:#0c0d10;color:#F3F1EC;border:0;padding:9px 11px;cursor:pointer;min-height:32px;opacity:.88}@media(max-width:560px){#hint{display:none}#vb button{padding:8px 8px}}#vb button[aria-pressed=true]{background:#FFE14D;color:#0c0d10}#vb button:focus-visible{outline:2px solid #FFE14D}</style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script></head>
 <body><div id="load">LOADING CR-Z…</div><div id="wip">WIP · WORK IN PROGRESS</div><div id="hint">DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM</div>
 <div id="vb" role="toolbar" aria-label="Camera"><button data-v="side">SIDE</button><button data-v="fq">FRONT ¾</button><button data-v="rq">REAR ¾</button><button data-v="front">FRONT</button><button data-v="back">REAR</button><button data-v="top">TOP</button><button id="spin" aria-pressed="true">SPIN</button></div>
-<div id="cr">Car model: "2011 Honda CR-Z" by Ddiaz Design (Sketchfab), licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Modified by Sentiment (livery, wheels, aero, spoiler, exhaust). Non-commercial display only. Rendered with three.js (MIT).</div>
+<div id="cr">Car model: "2011 Honda CR-Z" by Ddiaz Design (Sketchfab), licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Modified by Sentiment (livery, wheels, aero, ducktail, exhaust). Non-commercial display only. Rendered with three.js (MIT).</div>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-const q = new URLSearchParams(location.search.length > 1 ? location.search : '?view=fq&liv=v2&rb=0&wing=1&drop=0.095&bg=b9bcc1&sh=0.55&lips=1&wst=d&wingc=w&cam=3&nodiff=1&whl=2&lipst=2');
+import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const q = new URLSearchParams(location.search.length > 1 ? location.search : '?view=fq&liv=v2&livd=1&rb=0&wing=1&drop=0.095&bg=5f6261&sh=0.6&lips=1&lipc=w&wst=d&wingc=w&cam=3&nodiff=1&whl=3&lipst=2&envm=studio&env=1.5&exp=0.62&kl=0.8&pr=0.2');
 const LIVE = true;
 let W = innerWidth, H = innerHeight; const _v0 = 0, view = q.get('view') || 'side';
 const liv = q.get('liv');           // livery name in tex/: tex/<liv>-L.png (front at left) and tex/<liv>-R.png (front at right)
@@ -24,7 +26,21 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+function studioEnv() {
+  const e = new THREE.Scene(), bm = new THREE.MeshBasicMaterial({ color: 0x5c5f5d, side: THREE.BackSide });
+  e.add(new THREE.Mesh(new THREE.BoxGeometry(30, 14, 30), bm));
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshBasicMaterial({ color: 0x1c1d1d })); fl.rotation.x = -Math.PI / 2; fl.position.y = -6.9; e.add(fl);
+  const box = (w, h, x, y, z, rx, ry, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); e.add(m); };
+  box(3.2, 22, 0, 6.8, 0, Math.PI / 2, 0, 9);          // long overhead strip
+  box(2.0, 22, -4.5, 6.6, 0, Math.PI / 2, 0, 4.5);
+  box(2.0, 22, 4.5, 6.6, 0, Math.PI / 2, 0, 4.5);
+  box(12, 3.5, 0, 2.2, -14.8, 0, 0, 3.2);              // back wall softbox
+  box(12, 3.5, 14.8, 2.2, 0, 0, -Math.PI / 2, 2.6);    // side softboxes
+  box(12, 3.5, -14.8, 2.2, 0, 0, Math.PI / 2, 2.6);
+  box(10, 3, 0, 1.6, 14.8, 0, Math.PI, 2.0);
+  return e;
+}
+scene.environment = pmrem.fromScene(q.get('envm') === 'studio' ? studioEnv() : new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = +(q.get('env') || 0.75);
 if (!view.startsWith('ortho')) { const BGC = parseInt(q.get('bg') || '0b0b0d', 16); scene.background = new THREE.Color(BGC); scene.fog = new THREE.Fog(BGC, 10, 24); }
 
@@ -43,17 +59,17 @@ const box = new THREE.Box3().setFromObject(root), ctr = box.getCenter(new THREE.
 
 paint.geometry.computeBoundingBox(); const pb = paint.geometry.boundingBox;
 window.__pb = { min: pb.min.toArray(), max: pb.max.toArray() };
-const pearl = new THREE.MeshPhysicalMaterial({ color: 0xf2f0ea, roughness: 0.32, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.06,
+const pearl = new THREE.MeshPhysicalMaterial({ color: 0xf2f0ea, roughness: +(q.get('pr') || 0.32), metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.06,
   iridescence: 0.2, iridescenceIOR: 1.3, sheen: 0.08, sheenColor: new THREE.Color(0xeee6f0) });
 const TL = new THREE.TextureLoader();
-const texL = liv ? await TL.loadAsync(`tex/${liv}-L.png`) : null;
-const texR = liv ? await TL.loadAsync(`tex/${liv}-R.png`) : null;
+const texL = liv && q.get('livd') !== '1' ? await TL.loadAsync(`tex/${liv}-L.png`) : null;
+const texR = liv && q.get('livd') !== '1' ? await TL.loadAsync(`tex/${liv}-R.png`) : null;
 const fb = q.get('fb');
 const texF = fb ? await TL.loadAsync(`tex/${fb}-F.png`) : null;
 const texB = fb ? await TL.loadAsync(`tex/${fb}-B.png`) : null;
 [texL, texR, texF, texB].forEach(t => { if (t) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; } });
 pearl.onBeforeCompile = sh => {
-  sh.uniforms.livL = { value: texL }; sh.uniforms.livF = { value: texF }; sh.uniforms.livB = { value: texB }; sh.uniforms.useFB = { value: fb ? 1 : 0 }; sh.uniforms.livR = { value: texR }; sh.uniforms.useLiv = { value: liv ? 1 : 0 };
+  sh.uniforms.livL = { value: texL }; sh.uniforms.livF = { value: texF }; sh.uniforms.livB = { value: texB }; sh.uniforms.useFB = { value: fb ? 1 : 0 }; sh.uniforms.livR = { value: texR }; sh.uniforms.useLiv = { value: liv && q.get('livd') !== '1' ? 1 : 0 };
   sh.uniforms.pbMin = { value: pb.min }; sh.uniforms.pbMax = { value: pb.max }; sh.uniforms.roof = { value: roof ? 1 : 0 }; sh.uniforms.rearOn = { value: q.get('rb') === '0' ? 0.0 : 1.0 };
   sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLp; varying vec3 vLn;')
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLp = position; vLn = normal;');
@@ -65,7 +81,7 @@ pearl.onBeforeCompile = sh => {
       float u = (pbMax.z - vLp.z) / (pbMax.z - pbMin.z);
       float v = (vLp.y - pbMin.y) / (pbMax.y - pbMin.y);
       vec4 c = vLp.x > 0.0 ? texture2D(livL, vec2(u, v)) : texture2D(livR, vec2(1.0 - u, v));
-      float w = smoothstep(0.05, 0.35, abs(n.x));
+      float w = smoothstep(${(+(q.get('wl') || 0.05)).toFixed(3)}, ${(+(q.get('wh') || 0.35)).toFixed(3)}, abs(n.x));
       diffuseColor.rgb = mix(diffuseColor.rgb, c.rgb, c.a * w);
       float rear = smoothstep(-0.2, -0.55, n.z) * smoothstep(pbMin.z + 0.6, pbMin.z + 0.2, vLp.z) * rearOn;
       diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.02), rear);
@@ -85,7 +101,8 @@ if (q.get('lips') === '1') {
   // black front lip + side skirt lips, fitted to the paint mesh's lower edge (paint-local metres)
   const pp = paint.geometry.attributes.position, V = [];
   for (let i = 0; i < pp.count; i++) V.push([pp.getX(i), pp.getY(i), pp.getZ(i)]);
-  const lipM = new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.55, envMapIntensity: 0.3 });
+  const LIPW = q.get('lipc') === 'w';
+  const lipM = LIPW ? new THREE.MeshPhysicalMaterial({ color: 0xf2f0ea, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.06 }) : new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.55, envMapIntensity: 0.3 });
   const low = V.filter(v => v[1] < 0.16);
   const rockX = Math.max(...low.filter(v => Math.abs(v[2]) < 0.6).map(v => Math.abs(v[0])));
   const frontMinY = Math.min(...V.filter(v => v[2] > 1.7).map(v => v[1]));
@@ -129,7 +146,7 @@ if (q.get('lips') === '1') {
     const m = sec.length;
     for (let i = 0; i < NS; i++) for (let j = 0; j < m; j++) { const a = i * m + j, b2 = i * m + (j + 1) % m, c = a + m, d = b2 + m; idx.push(a, c, b2, b2, c, d); }
     const lg2 = new THREE.BufferGeometry(); lg2.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); lg2.setIndex(idx); lg2.computeVertexNormals();
-    const lip2 = new THREE.Mesh(lg2, new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.6, envMapIntensity: 0.12, side: THREE.DoubleSide })); lip2.castShadow = true; paint.add(lip2);
+    const lip2 = new THREE.Mesh(lg2, LIPW ? Object.assign(lipM.clone(), { side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.6, envMapIntensity: 0.12, side: THREE.DoubleSide })); lip2.castShadow = true; paint.add(lip2);
   }
   if (q.get('lipst') !== '2') for (const sg of [1, -1]) {   // front lip side returns, running back to the front tyres
     const r = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.022, 0.42), lipM);
@@ -138,7 +155,7 @@ if (q.get('lips') === '1') {
   if (q.get('skirt') !== '0') for (const sg of [1, -1]) {
     const side = low.filter(v => Math.abs(v[2]) < 0.75 && v[0] * sg > 0);
     const sy = Math.min(...side.map(v => v[1]));
-    const g = new THREE.BoxGeometry(0.10, 0.03, 1.84);
+    const g = LIPW ? new RoundedBoxGeometry(0.075, 0.05, 1.80, 4, 0.02) : new THREE.BoxGeometry(0.10, 0.03, 1.84);
     const m = new THREE.Mesh(g, lipM); m.position.set(sg * (rockX - 0.01), sy - 0.008, 0.0); m.castShadow = true; paint.add(m);
   }
   window.__lips = { rockX, frontMinY };
@@ -279,19 +296,20 @@ function gtWheel(R, depth) {
     n.rotation.x = Math.PI / 2; n.position.set(Math.cos(a) * R * 0.19, Math.sin(a) * R * 0.19, fd + R * 0.03); g.add(n); }
   return g;
 }
-function gtWheel2(R, depth) {
+function gtWheel2(R, depth, o = {}) {
+  const NSP = o.n || 5, HWK = o.hw || 1, CONC = o.conc || 1;
   // Advan GT: wide stepped lip, deep concave, five near-straight tapered spokes, small hub, open centre bore
   const g = new THREE.Group(), fz = depth * 0.18;
-  const W = new THREE.MeshPhysicalMaterial({ color: 0xf4f4f1, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide });
+  const W = o.gun ? new THREE.MeshPhysicalMaterial({ color: 0x3b3d40, metalness: 0.75, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.12, side: THREE.DoubleSide }) : new THREE.MeshPhysicalMaterial({ color: 0xf4f4f1, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide });
   const dark = new THREE.MeshStandardMaterial({ color: 0x0e0e10, roughness: 0.8 });
   const prof = [[0.84, fz - 0.10 * R], [0.855, fz - 0.03 * R], [0.87, fz - 0.022 * R], [0.90, fz - 0.005 * R], [0.95, fz + 0.005 * R], [0.985, fz + 0.012 * R], [1.0, fz], [1.0, fz - 0.04 * R], [0.975, fz - 0.07 * R], [0.965, -depth]];
   const lg = new THREE.LatheGeometry(prof.map(([r, z]) => new THREE.Vector2(r * R, z)), 96); lg.rotateX(Math.PI / 2);
   g.add(new THREE.Mesh(lg, W));
-  const rh = 0.27 * R, rOut = 0.885 * R, zOut = fz - 0.03 * R, zIn = fz - 0.25 * R, sweep = 0.06;
-  for (let k = 0; k < 5; k++) {
-    const a0 = Math.PI / 2 + k * 2 * Math.PI / 5, N = 28, Lp = [], Rp = [];
+  const rh = 0.27 * R, rOut = 0.885 * R, zOut = fz - 0.03 * R, zIn = fz - 0.25 * R * CONC, sweep = 0.06;
+  for (let k = 0; k < NSP; k++) {
+    const a0 = Math.PI / 2 + k * 2 * Math.PI / NSP, N = 28, Lp = [], Rp = [];
     for (let i = 0; i <= N; i++) { const s = i / N, r = rh * 0.9 + (rOut - rh * 0.9) * s;
-      const hw = R * (0.135 - 0.045 * s) + R * 0.05 * Math.pow(Math.max(0, (s - 0.84) / 0.16), 2);
+      const hw = HWK * (R * (0.135 - 0.045 * s) + R * 0.05 * Math.pow(Math.max(0, (s - 0.84) / 0.16), 2));
       const ac = a0 + sweep * s * s, da = hw / r;
       Lp.push([r * Math.cos(ac + da), r * Math.sin(ac + da)]); Rp.push([r * Math.cos(ac - da), r * Math.sin(ac - da)]); }
     const sh = new THREE.Shape(); sh.moveTo(...Lp[0]); Lp.slice(1).forEach(p => sh.lineTo(...p)); Rp.reverse().forEach(p => sh.lineTo(...p)); sh.closePath();
@@ -320,7 +338,7 @@ for (const [k, bb] of Object.entries(cl)) {
   const holder = new THREE.Group(); piv.add(holder);
   holder.position.set(outer - sgn * sz.x * 0.16 - c.x, c.y - bb.min.y, 0);
   holder.rotation.y = sgn * Math.PI / 2;
-  const w = (q.get('whl') === '2' ? gtWheel2 : gtWheel)(R, sz.x * 0.8); holder.add(w);
+  const WH = q.get('whl'); const w = WH === '3' ? gtWheel2(R, sz.x * 0.8, { n: 10, hw: 0.42, conc: 0.55, gun: true }) : (WH === '2' ? gtWheel2 : gtWheel)(R, sz.x * 0.8); holder.add(w);
   w.traverse(o => { if (o.isMesh) o.castShadow = true; });
 }
 
@@ -377,9 +395,41 @@ if (CUT || NODIFF) {
 
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: +(q.get('sh') || 0.85) }));
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; if (!view.startsWith('ortho')) scene.add(ground);
-const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(4, 8, 3); key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); key.shadow.radius = 6; scene.add(key);
-const back = new THREE.DirectionalLight(0xdfe6ff, 0.8); back.position.set(-5, 3, -6); scene.add(back);
+// HD sticker decals: every sticker is its own full-resolution texture, projected along the body's own surface normal
+if (q.get('livd') === '1') {
+  const place = await (await fetch('tex/stk/place.json')).json();
+  const tmp = new THREE.Mesh(paint.geometry); tmp.updateMatrixWorld(true);
+  const len = pb.max.z - pb.min.z, ht = pb.max.y - pb.min.y, ray = new THREE.Raycaster();
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  for (const st of place) {
+    const tx = await TL.loadAsync(`tex/stk/${st.n}.png`); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = maxAniso;
+    const mat = new THREE.MeshPhysicalMaterial({ map: tx, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, roughness: +(q.get('pr') || 0.32), clearcoat: 1, clearcoatRoughness: 0.06 });
+    for (const sg of [1, -1]) {
+      const z = pb.max.z - st.cx / 2400 * len, y = pb.min.y + (1 - st.cy / 721) * ht;
+      ray.set(new THREE.Vector3(sg * 3, y, z), new THREE.Vector3(-sg, 0, 0));
+      const hit = ray.intersectObject(tmp, false)[0]; if (!hit) continue;
+      const n = hit.face.normal.clone(); if (n.x * sg < 0) n.negate();
+      n.lerp(new THREE.Vector3(sg, 0, 0), st.nb ?? +(q.get('nb') || 0.25)).normalize();     // lean toward the side so long stickers don't skew on curves
+      const view = new THREE.Vector3(0, 0, -sg);                                    // the viewer's right: toward the rear on the left side, toward the front on the right
+      const r = view.sub(n.clone().multiplyScalar(view.dot(n))).normalize(), u = new THREE.Vector3().crossVectors(n, r);
+      const th = (sg > 0 ? 1 : -1) * st.a * Math.PI / 180, c = Math.cos(th), s2 = Math.sin(th);
+      const r2 = r.clone().multiplyScalar(c).addScaledVector(u, s2), u2 = u.clone().multiplyScalar(c).addScaledVector(r, -s2);
+      const ori = new THREE.Euler().setFromRotationMatrix(new THREE.Matrix4().makeBasis(r2, u2, n));
+      const wm = st.w / 2400 * len, hm = wm * st.ar;
+      let dg = new DecalGeometry(tmp, hit.point, ori, new THREE.Vector3(wm, hm, st.dz ?? 0.35));
+      const P = dg.attributes.position, N = dg.attributes.normal, keep = [];
+      for (let t = 0; t < P.count; t += 3) { let d = 0; for (let k = 0; k < 3; k++) d += N.getX(t + k) * n.x + N.getY(t + k) * n.y + N.getZ(t + k) * n.z; if (d / 3 > (st.kt ?? 0.1)) keep.push(t); }
+      const g2 = new THREE.BufferGeometry(), pos = [], nor = [], uv = [];
+      for (const t of keep) for (let k = 0; k < 3; k++) { const i = t + k; pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(N.getX(i), N.getY(i), N.getZ(i)); uv.push(dg.attributes.uv.getX(i), dg.attributes.uv.getY(i)); }
+      g2.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g2.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g2.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      const dm = new THREE.Mesh(g2, mat); dm.name = 'Sticker_' + st.n + (sg > 0 ? '_L' : '_R'); dm.renderOrder = 2; dm.receiveShadow = true; paint.add(dm);
+    }
+  }
+}
+const rig = new THREE.Group(); scene.add(rig);
+const key = new THREE.DirectionalLight(0xffffff, +(q.get('kl') || 1.2)); key.position.set(4, 8, 3); key.castShadow = true;
+key.shadow.mapSize.set(4096, 4096); Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); key.shadow.radius = 8; key.shadow.bias = -0.0004; rig.add(key);
+const back = new THREE.DirectionalLight(0xdfe6ff, 0.8); back.position.set(-5, 3, -6); rig.add(back);
 scene.add(new THREE.HemisphereLight(0x8890a0, 0x0b0b0d, 0.25));
 
 let cam;
@@ -409,6 +459,8 @@ ctl.autoRotate = true; ctl.autoRotateSpeed = 0.8;
 ctl.update();
 addEventListener('resize', () => { W = innerWidth; H = innerHeight; renderer.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix(); });
 document.getElementById('load')?.remove();
+new ResizeObserver(() => dispatchEvent(new Event('resize'))).observe(document.documentElement);
+if (self !== top) document.getElementById('hint')?.remove();
 // camera presets: smooth fly between angles (direction from the car, distance kept in range)
 const P = { side: [1, 0.06, 0], fq: [0.62, 0.1, 0.66], rq: [-0.6, 0.11, -0.66], front: [0, 0.1, 1], back: [0, 0.12, -1], top: [0.35, 0.92, 0.2] };
 let fly = null; const spinB = document.getElementById('spin');

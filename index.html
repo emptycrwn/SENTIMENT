@@ -125,6 +125,17 @@ footer .row{display:flex;justify-content:space-between;align-items:center;gap:20
 .fx .fx-mag{display:block;height:clamp(340px,50vw,560px)}
 .fx-slaps>canvas,.fx-mag>canvas{position:absolute;inset:0;display:block}
 .fx-tip{position:absolute;left:12px;top:10px;z-index:1;font-size:11px;letter-spacing:.2em;color:var(--yel);pointer-events:none}
+.spin-stage{position:relative;aspect-ratio:16/9;background:#5f6261;cursor:grab;touch-action:pan-y;user-select:none;outline:none}
+.spin-stage:active{cursor:grabbing}.spin-stage:focus-visible{box-shadow:inset 0 0 0 3px var(--yel)}
+.spin-stage img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.spin-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.spin-wip{position:absolute;left:10px;top:10px;font:700 11px/1 "IBM Plex Mono",monospace;letter-spacing:.2em;background:#0B0B0D;color:#FFE14D;padding:6px 8px}
+.spin-hint{position:absolute;right:12px;top:12px;font-size:11px;letter-spacing:.18em;color:#F3F1EC;opacity:.8}
+.spin-btns{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.spin-btns button,.spin-btns a{font:700 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;background:#0B0B0D;color:#F3F1EC;border:0;padding:10px 12px;cursor:pointer;text-decoration:none;min-height:36px;display:flex;align-items:center}
+.spin-btns button:focus-visible,.spin-btns a:focus-visible{outline:2px solid var(--yel)}
+.spin-stage.live .spin-btns{left:auto;right:10px;top:10px;bottom:auto;transform:none}.spin-stage.live .spin-hint,.spin-stage.live .spin-wip,.spin-stage.live #spinPlay,.spin-stage.live #spinFull{display:none}
+@media(max-width:600px){.spin-stage{aspect-ratio:4/3}.spin-hint{display:none}}
 </style>
 </head>
 <body>
@@ -235,9 +246,15 @@ footer .row{display:flex;justify-content:space-between;align-items:center;gap:20
 
 <section class="band" id="car" style="background:#14161A"><div class="wrap">
  <div class="head"><h2 class="disp">The car <span style="display:inline-block;vertical-align:middle;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;background:#FFE14D;color:#0B0B0D;padding:5px 8px;margin-left:10px">WIP</span></h2><span class="jp">草の根</span></div>
- <p class="lede">Work in progress. The poster car, a pearl white CR-Z ZF1 in the new Sentiment livery: grassroots on the front fender, Made with love on the front bumper, the Sentiment Style, Mugen and A-Spec stack on the door, and the Sentiment script with the website stretched from the door to the tail. White Advan GTs, a ducktail and a titanium exhaust. Drag to spin it, pinch or scroll to zoom, or jump between angles with the buttons. The build isn't final and will keep changing.</p>
- <figure class="card" style="margin:0;padding:0;overflow:hidden"><iframe src="crz/" title="Rotatable 3D Sentiment CR-Z, work in progress" loading="lazy" style="display:block;width:100%;height:min(70vh,620px);border:0;background:#b9bcc1"></iframe>
- <figcaption class="cap">WIP 3D render. <a href="crz/" target="_blank" rel="noopener" style="color:inherit">Open full screen</a>. Car model: "2011 Honda CR-Z" by Ddiaz Design (Sketchfab), CC BY-NC-SA 4.0, modified by Sentiment; shown for non-commercial display only.</figcaption></figure>
+ <p class="lede">Work in progress. The poster car, a pearl white CR-Z ZF1 in the new Sentiment livery: grassroots on the front fender, Made with love on the front bumper, the Sentiment Style, Mugen and A-Spec stack on the door, and the Sentiment script with the website stretched from the door to the tail. Gunmetal 10-spoke wheels, a body-colour front lip and side skirts, a ducktail and a titanium exhaust. Drag the studio render to turn it, or open the live 3D viewer to zoom and fly round it. The build isn't final and will keep changing.</p>
+ <figure class="card spin" style="margin:0;padding:0;overflow:hidden">
+ <div class="spin-stage" id="spin" tabindex="0" role="img" aria-label="360 degree studio render of the Sentiment CR-Z, work in progress. Drag or use the arrow keys to turn it.">
+  <img id="spinImg" src="crz/spin/1920/a045.webp" alt="" width="1920" height="1080" draggable="false">
+  <span class="spin-wip">WIP · WORK IN PROGRESS</span>
+  <span class="spin-hint mono" id="spinHint">LOADING 360° · 0%</span>
+  <div class="spin-btns"><button type="button" id="spinPlay" aria-pressed="true">PAUSE</button><button type="button" id="spinLive">OPEN LIVE 3D</button><a href="crz/spin/1920/a045.webp" target="_blank" rel="noopener" id="spinFull">FULL-SIZE FRAME</a></div>
+ </div>
+ <figcaption class="cap">WIP studio render, 72 frames at 1080p. Drag to turn it, or open the live 3D viewer to zoom and fly round it yourself. Car model: "2011 Honda CR-Z" by Ddiaz Design (Sketchfab), CC BY-NC-SA 4.0, modified by Sentiment; shown for non-commercial display only.</figcaption></figure>
 </div></section>
 
 <section class="band" id="stickers" style="background:#1B1D22"><div class="wrap">
@@ -371,6 +388,26 @@ const lo=costs.reduce((s,c)=>s+c[2],0),hi=costs.reduce((s,c)=>s+c[3],0);
 document.getElementById("lo").textContent=rm(lo);document.getElementById("hi").textContent=rm(hi);
 const sellout=merch.reduce((s,[a,q,p])=>s+q*p,0);
 document.getElementById("costLede").textContent=`About ${rm(lo)} to ${rm(hi)} to get going properly. Selling half of drop 01 at the prices above brings in about ${rm(Math.round(sellout/2/10)*10)} before costs, and 10% of the profit goes to the run fund. Meets and runs stay free, so the rest of the start-up money comes from merch, the crew and friends.`;
+}
+
+// 360° turntable: 72 pre-rendered studio frames, drag / keys to turn, auto-spins until touched
+{
+  const st=document.getElementById("spin"),img=document.getElementById("spinImg"),hint=document.getElementById("spinHint"),play=document.getElementById("spinPlay"),full=document.getElementById("spinFull");
+  const N=72,size=(innerWidth*devicePixelRatio>1400)?1920:1280,src=i=>`crz/spin/${size}/a${String(i*5).padStart(3,"0")}.webp`;
+  const frames=new Array(N);let loaded=0,idx=9,auto=!matchMedia("(prefers-reduced-motion: reduce)").matches,acc=0,last=0;
+  const show=i=>{idx=(i%N+N)%N;const f=frames[idx];if(f&&f.complete&&f.naturalWidth)img.src=f.src;full.href=src(idx).replace("/1280/","/1920/")};
+  const start=()=>{for(let k=0;k<N;k++){const i=(9+k)%N,im=new Image();im.decoding="async";im.onload=()=>{loaded++;hint.textContent=loaded<N?`LOADING 360° · ${Math.round(loaded/N*100)}%`:"DRAG TO TURN";};im.src=src(i);frames[i]=im}};
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){start();o.disconnect()}},{rootMargin:"300px"}).observe(st);
+  const setAuto=a=>{auto=a;play.textContent=a?"PAUSE":"SPIN";play.setAttribute("aria-pressed",a)};setAuto(auto);
+  const tick=t=>{const dt=Math.min(.1,(t-last)/1000);last=t;if(auto&&loaded>=N){acc+=dt*9;if(acc>=1){show(idx+Math.floor(acc));acc%=1}}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  let drag=null;
+  st.addEventListener("pointerdown",e=>{if(e.target.closest(".spin-btns")||st.querySelector("iframe"))return;drag={x:e.clientX,i:idx};setAuto(false);st.setPointerCapture(e.pointerId)});
+  st.addEventListener("pointermove",e=>{if(!drag)return;const w=st.clientWidth;show(drag.i-Math.round((e.clientX-drag.x)/w*N*0.9))});
+  st.addEventListener("pointerup",()=>drag=null);st.addEventListener("pointercancel",()=>drag=null);
+  st.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){show(idx+1);setAuto(false);e.preventDefault()}if(e.key==="ArrowRight"){show(idx-1);setAuto(false);e.preventDefault()}});
+  play.addEventListener("click",()=>setAuto(!auto));
+  document.getElementById("spinLive").addEventListener("click",e=>{const f=st.querySelector("iframe");if(f){f.remove();img.hidden=false;st.classList.remove("live");e.target.textContent="OPEN LIVE 3D";return}
+    const fr=document.createElement("iframe");fr.src="crz/";fr.title="Live 3D Sentiment CR-Z, work in progress";st.insertBefore(fr,st.querySelector(".spin-wip"));img.hidden=true;st.classList.add("live");setAuto(false);e.target.textContent="BACK TO 360°"});
 }
 </script>
 <script type="importmap">{"imports":{"three":"./crz/lib/three.module.min.js"}}</script>
