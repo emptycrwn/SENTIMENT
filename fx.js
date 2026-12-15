@@ -133,7 +133,7 @@ const tex = src => { const t = TL.load(src); t.colorSpace = THREE.SRGBColorSpace
   const sec = document.querySelector('#magazine .wrap'), rail = sec.querySelector('#rail');
   const host = document.createElement('div'); host.className = 'fx-mag'; host.setAttribute('aria-hidden', 'true');
   host.innerHTML = '<span class="fx-tip mono">DRAG TO FLIP THROUGH · TAP A PAGE TO OPEN</span>'; sec.insertBefore(host, rail);
-  const N = 12, R = 6.2, pages = []; let rot = 0, vel = reduce ? 0 : 0.12, drag = null, moved = 0;
+  const PG = [1, 2, 3, 4, 6, 7, 8, 10, 11, 12], N = PG.length, R = 6.2, pages = []; let rot = 0, vel = reduce ? 0 : 0.12, drag = null, moved = 0;
   const { scene, cam, el } = stage(host, {
     fov: 32, onFrame(dt) {
       if (!drag) { rot += vel * dt; vel += ((reduce ? 0 : 0.12) - vel) * Math.min(1, dt * 0.8); }
@@ -145,7 +145,7 @@ const tex = src => { const t = TL.load(src); t.colorSpace = THREE.SRGBColorSpace
   cam.position.set(0, 1.4, 17.5);
   const ring = new THREE.Group(); scene.add(ring);
   for (let i = 0; i < N; i++) {
-    const n = String(i + 1).padStart(2, '0');
+    const n = String(PG[i]).padStart(2, '0');
     const m = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6 * 1273 / 900), new THREE.MeshBasicMaterial({ map: tex(`mg/p${n}.jpg`), transparent: true, side: THREE.DoubleSide }));
     const a = i / N * Math.PI * 2; m.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); m.rotation.y = a; m.userData.n = n;
     ring.add(m); pages.push(m);
