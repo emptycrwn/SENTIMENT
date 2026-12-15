@@ -1,5 +1,5 @@
 // Sentiment site effects (three.js). Three scenes, each paused when off screen:
-//  1. hero: a night highway behind the masthead, light trails streaming past
+//  1. hero: ALL ROADS LEAD TO GRASSROOTS scrolling in layered 3D bands behind the masthead
 //  2. slaps: the window slaps floating as vinyl cards; tap one to pull it forward
 //  3. magazine: the 12 pages on a turning ring; drag to spin, tap a page to open it
 // Skipped for reduced motion or when WebGL is missing; the plain page stays as it is.
@@ -29,59 +29,48 @@ addEventListener('pointermove', e => { pointer.x = e.clientX / innerWidth * 2 - 
 const TL = new THREE.TextureLoader();
 const tex = src => { const t = TL.load(src); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
 
-// ───────────── 1. hero: night highway ─────────────
+// ───────────── 1. hero: "ALL ROADS LEAD TO GRASSROOTS" scrolling in 3D bands ─────────────
 {
   const host = document.querySelector('header.mast');
+  const PHRASE = 'ALL ROADS LEAD TO GRASSROOTS';
+  const bands = [];
   const { scene, cam } = stage(host, {
-    fov: 55, onFrame(dt, t) {
-      for (const L of lanes) {
-        const a = L.mesh.instanceMatrix.array;
-        for (let i = 0; i < L.n; i++) {
-          L.z[i] += L.v[i] * dt * (reduce ? 0 : 1);
-          if (L.dir > 0 && L.z[i] > 12) L.z[i] -= 260; if (L.dir < 0 && L.z[i] < -250) L.z[i] += 260;
-          a[i * 16 + 14] = L.z[i];
-        }
-        L.mesh.instanceMatrix.needsUpdate = true;
-      }
-      for (const p of poles) { p.position.z += 26 * dt * (reduce ? 0 : 1); if (p.position.z > 10) p.position.z -= 240; }
-      cam.position.x += (pointer.x * 1.6 - cam.position.x) * 0.04; cam.position.y += (3.1 - pointer.y * 0.8 - cam.position.y) * 0.04;
-      cam.lookAt(0, 1.4, -60);
+    fov: 50, onFrame(dt) {
+      for (const b of bands) b.tex.offset.x += b.speed * dt * (reduce ? 0 : 1);
+      cam.position.x += (pointer.x * 0.9 - cam.position.x) * 0.04; cam.position.y += (0.6 - pointer.y * 0.5 - cam.position.y) * 0.04;
+      cam.lookAt(0, 0, -6);
     }
   });
-  scene.fog = new THREE.Fog(0x0C0D10, 20, 210); cam.position.set(0, 3.1, 8);
-  // road: dark asphalt with dashed white lines and a red rumble edge
-  const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d');
-  g.fillStyle = '#121318'; g.fillRect(0, 0, 256, 512);
-  g.fillStyle = '#F3F1EC'; for (let y = 0; y < 512; y += 128) { g.fillRect(84, y, 4, 64); g.fillRect(168, y, 4, 64); }
-  g.fillStyle = '#D7261E'; for (let y = 0; y < 512; y += 32) { g.fillRect(2, y, 8, 16); g.fillRect(246, y + 16, 8, 16); }
-  const rt = new THREE.CanvasTexture(c); rt.wrapT = THREE.RepeatWrapping; rt.repeat.set(1, 18); rt.colorSpace = THREE.SRGBColorSpace; rt.anisotropy = 8;
-  const road = new THREE.Mesh(new THREE.PlaneGeometry(18, 260), new THREE.MeshBasicMaterial({ map: rt, transparent: true, opacity: 0.55 }));
-  road.rotation.x = -Math.PI / 2; road.position.z = -120; scene.add(road);
-  const scrollRoad = () => { rt.offset.y -= 0.0025; requestAnimationFrame(scrollRoad); }; if (!reduce) scrollRoad();
-  // light trails: instanced thin glowing bars, red tail lights away, pearl head lights towards
-  const lanes = [];
-  const trail = (n, x0, x1, col, dir, speed) => {
-    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.05, 1), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }), n);
-    const L = { mesh: m, n, z: [], v: [], dir };
-    const M = new THREE.Matrix4();
-    for (let i = 0; i < n; i++) {
-      const len = 2 + Math.random() * 8, x = x0 + Math.random() * (x1 - x0), y = 0.35 + Math.random() * 0.5;
-      L.z[i] = -250 + Math.random() * 260; L.v[i] = dir * speed * (0.7 + Math.random() * 0.6);
-      M.makeScale(1, 1, len).setPosition(x, y, L.z[i]); m.setMatrixAt(i, M);
-    }
-    scene.add(m); lanes.push(L);
+  cam.position.set(0, 0.6, 9);
+  scene.fog = new THREE.Fog(0x0C0D10, 8, 30);
+  const make = (style) => {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), H = 256;
+    g.font = `${style.italic ? 'italic ' : ''}900 ${H * 0.62}px ${style.font}`;
+    const unit = PHRASE + '  ·  ', w = Math.ceil(g.measureText(unit).width);
+    c.width = w; c.height = H; g.font = `${style.italic ? 'italic ' : ''}900 ${H * 0.62}px ${style.font}`; g.textBaseline = 'middle';
+    if (style.outline) { g.lineWidth = 4; g.strokeStyle = style.color; g.strokeText(unit, 0, H / 2); }
+    else { g.fillStyle = style.color; g.fillText(unit, 0, H / 2); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    return { t, aspect: w / H };
   };
-  trail(70, -7.5, -1.5, 0xD7261E, -1, 30);   // our side, driving away: tail lights
-  trail(70, 1.5, 7.5, 0xF3F1EC, 1, 46);      // the other side, coming at us: head lights
-  trail(14, -8, 8, 0xFFD200, 1, 20);         // a few yellow fog lamps
-  // street light poles with sodium glow
-  const poles = []; const pm = new THREE.MeshBasicMaterial({ color: 0x2A2D34 }), lm = new THREE.MeshBasicMaterial({ color: 0xFFD27A });
-  for (let i = 0; i < 12; i++) for (const s of [-1, 1]) {
-    const p = new THREE.Group(); p.add(new THREE.Mesh(new THREE.BoxGeometry(0.15, 7, 0.15), pm)); p.children[0].position.y = 3.5;
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(2, 0.1, 0.1), pm); arm.position.set(-s, 7, 0); p.add(arm);
-    const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.08, 0.25), lm); lamp.position.set(-s * 1.8, 6.92, 0); p.add(lamp);
-    p.position.set(s * 10.5, 0, -i * 20); scene.add(p); poles.push(p);
-  }
+  const rows = [
+    { y: 3.2, z: -10, h: 1.5, speed: 0.025, font: '"Archivo Black",sans-serif', color: '#2A2D34', outline: true },
+    { y: 1.6, z: -6, h: 1.3, speed: -0.04, font: '"Playfair Display",Georgia,serif', color: '#3a3d44' },
+    { y: 0.1, z: -3, h: 1.25, speed: 0.06, font: '"Archivo Black",sans-serif', color: '#D7261E', italic: true },
+    { y: -1.4, z: -6, h: 1.3, speed: -0.035, font: '"Archivo Black",sans-serif', color: '#F3F1EC', outline: true },
+    { y: -3.0, z: -10, h: 1.5, speed: 0.02, font: '"Playfair Display",Georgia,serif', color: '#2A2D34' },
+  ];
+  const build = () => {
+    for (const b of bands) { scene.remove(b.mesh); b.tex.dispose(); } bands.length = 0;
+    for (const r of rows) {
+      const { t, aspect } = make(r), W = 60;
+      t.repeat.x = W / (r.h * aspect);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(W, r.h), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: r.color === '#F3F1EC' ? 0.35 : 0.85, depthWrite: false }));
+      m.position.set(0, r.y, r.z); m.rotation.z = -0.06; m.rotation.y = -0.08; scene.add(m); bands.push({ mesh: m, tex: t, speed: r.speed });
+    }
+  };
+  build();
+  document.fonts?.ready.then(build);
 }
 
 // ───────────── 2. window slaps: floating vinyl cards ─────────────
