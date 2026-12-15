@@ -51,7 +51,7 @@ const texR = liv ? await TL.loadAsync(`tex/${liv}-R.png`) : null;
 const fb = q.get('fb');
 const texF = fb ? await TL.loadAsync(`tex/${fb}-F.png`) : null;
 const texB = fb ? await TL.loadAsync(`tex/${fb}-B.png`) : null;
-[texL, texR, texF, texB].forEach(t => { if (t) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; } });
+[texL, texR, texF, texB].forEach(t => { if (t) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; } });
 pearl.onBeforeCompile = sh => {
   sh.uniforms.livL = { value: texL }; sh.uniforms.livF = { value: texF }; sh.uniforms.livB = { value: texB }; sh.uniforms.useFB = { value: fb ? 1 : 0 }; sh.uniforms.livR = { value: texR }; sh.uniforms.useLiv = { value: liv ? 1 : 0 };
   sh.uniforms.pbMin = { value: pb.min }; sh.uniforms.pbMax = { value: pb.max }; sh.uniforms.roof = { value: roof ? 1 : 0 }; sh.uniforms.rearOn = { value: q.get('rb') === '0' ? 0.0 : 1.0 };
