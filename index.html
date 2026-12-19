@@ -296,7 +296,7 @@ const toast=document.getElementById("toast");
 let tt;
 sw.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const h=b.dataset.h;const done=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1400)};try{navigator.clipboard.writeText(h).then(()=>done("Copied "+h),()=>done(h))}catch(err){done(h)}});
 
-const pages=[[1,"Cover"],[2,"Contents and editor's letter: The feeling never left"],[3,"Feature opener: Pearl under concrete"],[4,"Feature: spec sheet"],[5,"Art on Wheels: @hartboiled's Satria"],[6,"The calendar"],[7,"Ten rules"],[8,"Plates, legally"],[10,"Sticker sheet pull-out"],[11,"Your car next"],[12,"Back cover"]];
+const pages=[[1,"Cover"],[2,"Contents and editor's letter: The feeling never left"],[3,"Feature opener: Pearl under concrete"],[4,"Feature: spec sheet"],[5,"Art on Wheels: @hartboiled's 2000 Proton Satria"],[6,"The calendar"],[7,"Ten rules"],[8,"Plates, legally"],[10,"Sticker sheet pull-out"],[11,"Your car next"],[12,"Back cover"]];
 const rail=document.getElementById("rail");
 rail.innerHTML=pages.map(([k,p])=>{const n=String(k).padStart(2,"0");return `<figure><img loading="lazy" src="mg/p${n}.jpg" alt="Magazine page ${n}: ${p}" width="900" height="1273"><figcaption>${n} · ${p}</figcaption></figure>`}).join("");
 const step=d=>{const f=rail.querySelector("figure");const w=f?f.getBoundingClientRect().width+16:300;rail.scrollBy({left:d*w,behavior:"smooth"})};
