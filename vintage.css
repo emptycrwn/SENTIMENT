@@ -6,7 +6,6 @@ body{background:#0A0A0C}
 .mono,.cap,nav.scroll a,.fx-tip,.ctl button,.toast,.mast .top,.rail figcaption,th{font-family:var(--px)!important;font-weight:400!important;letter-spacing:.04em}
 .mast .top b{text-shadow:var(--glow)}
 h2.disp{filter:drop-shadow(2px 0 0 rgba(215,38,30,.55)) drop-shadow(-2px 0 0 rgba(80,190,255,.3))}
-.cover,.rail img,.minis img,.slaps img{filter:sepia(.22) saturate(.8) contrast(1.06) brightness(.96)}
 .card{border-style:solid;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
 ::selection{background:var(--red);color:#fff}
 
@@ -57,3 +56,10 @@ html.locked,html.locked body{overflow:hidden}
 .deck .ttl small{color:#A3A7AD;font-size:11px}
 @media(max-width:600px){.deck{padding:4px;gap:8px;padding-right:10px}.deck .ttl{display:none}.osd{font-size:14px}.toast{bottom:76px}}
 @media print{.crt,.deck,.enter,.osd{display:none!important}}
+
+/* real printed things (magazine pages, slaps, merch) stay clean and true to colour:
+   they sit above the scanline layer. The masthead drops its own stacking context so the cover can too. */
+body header.mast{isolation:auto;background:transparent}
+.cover,.rail figure,.slaps figure img,#merch .stick img,.fx .fx-slaps,.fx .fx-mag{position:relative;z-index:61}
+body nav.scroll{z-index:65}
+body .toast{z-index:75}
