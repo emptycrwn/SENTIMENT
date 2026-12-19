@@ -6,7 +6,8 @@
 <title>Sentiment Club Blueprint</title>
 <meta name="claude:search" content="Sentiment, a Damansara car community with a 1990s Japanese drift-team look, built around its monthly Ingat Asal convoy runs that take food and supplies to shelters, ulu kampungs and Orang Asli villages. It covers how the runs work (partners, money rules, convoy and on-the-ground rules), the story, the brand, the CR-Z poster car, window slaps, the Vol.01 magazine and merch coming soon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;900&family=Kaushan+Script&family=Archivo+Black&family=Rubik:ital,wght@1,900&family=Permanent+Marker&family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;900&family=Kaushan+Script&family=Archivo+Black&family=Rubik:ital,wght@1,900&family=Permanent+Marker&family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;600&family=DotGothic16&display=swap">
+<link rel="stylesheet" href="vintage.css">
 <style>
 /* VOICE occasion: a club launch kit, moody and tidy, like a 90s drift team's press pack
    IDEA the page is the club's own magazine: masthead, cover lines, spreads, a pull-out sticker sheet
@@ -140,10 +141,19 @@ footer .row{display:flex;justify-content:space-between;align-items:center;gap:20
 </style>
 </head>
 <body>
+<div class="enter" id="enter" hidden role="dialog" aria-modal="true" aria-labelledby="enterTitle">
+ <div class="in">
+  <img src="b6/logo-wordmark-clear.png" alt="" width="1600" height="340">
+  <p id="enterTitle">ｉｎｇａｔ　ａｓａｌ</p>
+  <p class="jp">原点を忘れない</p>
+  <div class="btns"><button class="go" type="button">Enter with music</button><button class="quiet" type="button">Enter quietly</button></div>
+  <p>Grassroots</p>
+ </div>
+</div>
 <header class="band mast">
  <div class="wrap">
   <div class="top mono"><span>Grassroots street car culture</span><b>Car community · 創刊号</b><span>Damansara</span></div>
-  <h1 class="logo" style="max-width:760px"><img src="b6/logo-wordmark.png" alt="Sentiment" width="1600" height="400"></h1>
+  <h1 class="logo" style="max-width:760px"><img src="b6/logo-wordmark-clear.png" alt="Sentiment" width="1600" height="340"></h1>
   <div class="hero">
    <div class="side">
     <p class="big" style="font-family:'Playfair Display',serif;color:var(--pearl)">Ingat asal.</p>
@@ -158,6 +168,7 @@ footer .row{display:flex;justify-content:space-between;align-items:center;gap:20
    </div>
   </div>
  </div>
+ <div class="osd" aria-hidden="true"><span class="rec">PLAY&nbsp;&nbsp;SP</span><span id="osdTime"></span></div>
 </header>
 <nav class="scroll" aria-label="Sections">
  <a href="#purpose">Ingat Asal runs</a><a href="#story">Story</a><a href="#brand">Brand</a><a href="#stickers">Stickers</a><a href="#plates">Plate frames</a><a href="#magazine">Magazine</a><a href="#merch">Merch (coming soon)</a>
@@ -272,6 +283,7 @@ footer .row{display:flex;justify-content:space-between;align-items:center;gap:20
  <p class="mono" style="margin:0">Grassroots street car culture · Damansara<br><span style="color:var(--mut)">The feeling never left.</span></p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
+<div class="deck" id="deck" hidden><button id="deckBtn" type="button" aria-label="Play music" aria-pressed="false">▶</button><span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span class="ttl">Night Drive<small>Sentiment · original</small></span></div>
 
 <script>
 {
@@ -299,5 +311,6 @@ rail.tabIndex=0;rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.p
 </script>
 <script type="importmap">{"imports":{"three":"./crz/lib/three.module.min.js"}}</script>
 <script type="module" src="fx.js"></script>
+<script src="vintage.js" defer></script>
 </body>
 </html>
