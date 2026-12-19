@@ -1,0 +1,59 @@
+/* Vintage layer: late-night VHS / old-web feel on top of the magazine site.
+   Scanlines, grain and a vignette over everything, a pixel font for labels,
+   faded photos, a VHS on-screen display in the masthead, an enter screen and a music player. */
+:root{--px:"DotGothic16","IBM Plex Mono",ui-monospace,monospace;--glow:0 0 6px rgba(255,210,0,.35)}
+body{background:#0A0A0C}
+.mono,.cap,nav.scroll a,.fx-tip,.ctl button,.toast,.mast .top,.rail figcaption,th{font-family:var(--px)!important;font-weight:400!important;letter-spacing:.04em}
+.mast .top b{text-shadow:var(--glow)}
+h2.disp{filter:drop-shadow(2px 0 0 rgba(215,38,30,.55)) drop-shadow(-2px 0 0 rgba(80,190,255,.3))}
+.cover,.rail img,.minis img,.slaps img{filter:sepia(.22) saturate(.8) contrast(1.06) brightness(.96)}
+.card{border-style:solid;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+::selection{background:var(--red);color:#fff}
+
+/* screen overlay: scanlines + vignette + grain. Never takes clicks. */
+.crt{position:fixed;inset:0;z-index:60;pointer-events:none}
+.crt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.crt::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(0,0,0,.55) 100%)}
+.crt i{position:absolute;inset:-50%;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(prefers-reduced-motion:no-preference){
+ .crt i{animation:grain .6s steps(4) infinite}
+ .crt{animation:flick 7s infinite}
+}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-6%,4%)}50%{transform:translate(5%,-7%)}75%{transform:translate(-3%,-4%)}100%{transform:translate(4%,6%)}}
+@keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.82}98%{opacity:1}99%{opacity:.9}}
+
+/* VHS on-screen display in the masthead */
+.osd{position:absolute;left:max(5vw,16px);bottom:14px;display:grid;gap:6px;font:16px/1 var(--px);color:#F3F1EC;text-shadow:2px 2px 0 rgba(0,0,0,.6);letter-spacing:.08em;pointer-events:none;z-index:2}
+.osd .rec::before{content:"▶ ";color:var(--yel)}
+@media(prefers-reduced-motion:no-preference){.osd .rec::before{animation:blink 1.2s steps(1) infinite}}
+@keyframes blink{50%{opacity:0}}
+.mast .hero{padding-bottom:84px}
+
+/* enter screen: one tap starts the music (browsers need a tap before sound) */
+.enter{position:fixed;inset:0;z-index:80;background:#050506;color:#F3F1EC;display:grid;place-items:center;padding:24px;text-align:center}
+.enter[hidden]{display:none}
+.enter .in{max-width:520px;display:grid;gap:18px;justify-items:center}
+.enter img{width:min(78vw,420px)}
+.enter p{margin:0;font:15px/1.6 var(--px);color:#A3A7AD;letter-spacing:.06em}
+.enter .jp{font-size:22px;color:var(--red)}
+.enter .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.enter button{font:16px/1 var(--px);letter-spacing:.06em;min-height:48px;padding:0 18px;border:1px solid #F3F1EC;background:transparent;color:#F3F1EC;cursor:pointer}
+.enter button.go{background:#F3F1EC;color:#050506}
+.enter button:hover,.enter button:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
+.enter.out{opacity:0;transition:opacity .5s}
+html.locked,html.locked body{overflow:hidden}
+
+/* music player */
+.deck{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;background:rgba(5,5,6,.88);border:1px solid #3A3D44;padding:6px 12px 6px 6px;color:#F3F1EC;font:13px/1 var(--px);letter-spacing:.06em;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.deck button{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid #F3F1EC;background:transparent;color:#F3F1EC;cursor:pointer;font:18px/1 var(--px)}
+.deck button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.deck .eq{display:flex;align-items:end;gap:2px;height:14px}
+.deck .eq b{width:3px;height:3px;background:var(--yel)}
+.deck.on .eq b{animation:eq .9s ease-in-out infinite alternate}
+.deck.on .eq b:nth-child(2){animation-delay:-.3s}.deck.on .eq b:nth-child(3){animation-delay:-.6s}.deck.on .eq b:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:3px}to{height:14px}}
+@media(prefers-reduced-motion:reduce){.deck.on .eq b{animation:none;height:9px}}
+.deck .ttl{display:grid;gap:4px}
+.deck .ttl small{color:#A3A7AD;font-size:11px}
+@media(max-width:600px){.deck{padding:4px;gap:8px;padding-right:10px}.deck .ttl{display:none}.osd{font-size:14px}.toast{bottom:76px}}
+@media print{.crt,.deck,.enter,.osd{display:none!important}}
