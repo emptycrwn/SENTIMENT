@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Sentiment Club Blueprint</title>
-<meta name="claude:search" content="Sentiment, a Damansara car community with a 1990s Japanese drift-team look, built around its monthly Ingat Asal convoy runs that take food and supplies to shelters, ulu kampungs and Orang Asli villages. It covers how the runs work (partners, money rules, convoy and on-the-ground rules), the story, the brand, the CR-Z poster car, window slaps, the Vol.01 magazine and merch coming soon.">
+<meta name="claude:search" content="Sentiment, a Damansara car community with a 1990s Japanese drift-team look, built around its monthly Ingat Asal convoy runs that take food and supplies to shelters, ulu kampungs and Orang Asli villages. It covers how the runs work (partners, money rules, convoy and on-the-ground rules), the story, the brand, the CR-Z poster car, window slaps, the Vol.01 magazine (with an Art on Wheels segment on @hartboiled's Satria) and merch coming soon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;900&family=Kaushan+Script&family=Archivo+Black&family=Rubik:ital,wght@1,900&family=Permanent+Marker&family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@500;700&family=Inter:wght@400;600&family=DotGothic16&display=swap">
 <link rel="stylesheet" href="vintage.css">
@@ -267,7 +267,7 @@ footer .row{display:flex;justify-content:space-between;align-items:center;gap:20
 
 <section class="band" id="magazine" style="background:#1B1D22"><div class="wrap">
  <div class="head"><h2 class="disp">Sentiment Vol.01</h2><span class="jp">創刊号</span></div>
- <p class="lede">Our first magazine: 10 pages, with the CR-Z on the cover. <a href="sentiment-vol01.pdf">Download the PDF</a>.</p>
+ <p class="lede">Our first magazine: 11 pages, with the CR-Z on the cover. <a href="sentiment-vol01.pdf">Download the PDF</a>.</p>
  <div class="rail" id="rail"></div>
  <div class="ctl"><button type="button" id="prev" aria-label="Previous pages">← Prev</button><button type="button" id="next" aria-label="Next pages">Next →</button></div>
 </div></section>
@@ -296,7 +296,7 @@ const toast=document.getElementById("toast");
 let tt;
 sw.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const h=b.dataset.h;const done=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1400)};try{navigator.clipboard.writeText(h).then(()=>done("Copied "+h),()=>done(h))}catch(err){done(h)}});
 
-const pages=[[1,"Cover"],[2,"Contents and editor's letter: The feeling never left"],[3,"Feature opener: Pearl under concrete"],[4,"Feature: spec sheet"],[6,"The calendar"],[7,"Ten rules"],[8,"Plates, legally"],[10,"Sticker sheet pull-out"],[11,"Your car next"],[12,"Back cover"]];
+const pages=[[1,"Cover"],[2,"Contents and editor's letter: The feeling never left"],[3,"Feature opener: Pearl under concrete"],[4,"Feature: spec sheet"],[5,"Art on Wheels: @hartboiled's 2000 Proton Satria"],[6,"The calendar"],[7,"Ten rules"],[8,"Plates, legally"],[10,"Sticker sheet pull-out"],[11,"Your car next"],[12,"Back cover"]];
 const rail=document.getElementById("rail");
 rail.innerHTML=pages.map(([k,p])=>{const n=String(k).padStart(2,"0");return `<figure><img loading="lazy" src="mg/p${n}.jpg" alt="Magazine page ${n}: ${p}" width="900" height="1273"><figcaption>${n} · ${p}</figcaption></figure>`}).join("");
 const step=d=>{const f=rail.querySelector("figure");const w=f?f.getBoundingClientRect().width+16:300;rail.scrollBy({left:d*w,behavior:"smooth"})};
